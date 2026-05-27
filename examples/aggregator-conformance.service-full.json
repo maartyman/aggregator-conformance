@@ -1,0 +1,46 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["service"],
+  "allowMutating": true,
+  "auth": {
+    "mode": "bearer",
+    "tokenEnv": "AGGREGATOR_RPT"
+  },
+  "serviceCollectionUrl": "http://localhost:3000/aggregators/agg-1/services",
+  "serviceFixtures": {
+    "validServiceRequest": "./fixtures/service-requests/valid-service-request.ttl",
+    "invalidServiceRequest": "./fixtures/service-requests/missing-performs.ttl",
+    "duplicateServiceRequest": "./fixtures/service-requests/duplicate-service-request.ttl",
+    "contentType": "text/turtle"
+  },
+  "service": {
+    "patch": {
+      "enabled": true,
+      "contentType": "application/merge-patch+json",
+      "validBody": "{}",
+      "invalidBody": "{",
+      "managedFieldBody": "{}"
+    },
+    "put": {
+      "enabled": true,
+      "contentType": "text/turtle",
+      "validBody": "replace-with-valid-service-description-rdf",
+      "invalidBody": "not valid rdf",
+      "managedFieldBody": "replace-with-managed-field-modification-rdf"
+    },
+    "catalog": {
+      "enabled": true,
+      "url": "http://localhost:3000/aggregators/agg-1/transformations",
+      "appliedFunction": {
+        "enabled": true
+      },
+      "equivalentAppliedFunction": {
+        "enabled": true
+      },
+      "composite": {
+        "enabled": true,
+        "transformation": "http://localhost:3000/transformations#CompositeTransformation"
+      }
+    }
+  }
+}

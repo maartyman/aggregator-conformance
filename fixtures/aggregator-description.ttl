@@ -1,0 +1,9 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://aggregator.example/aggregators/agg-1/>
+  a aggr:Aggregator ;
+  aggr:createdAt "2026-05-25T12:00:00Z"^^xsd:dateTime ;
+  aggr:loginStatus true ;
+  aggr:transformationsEndpoint <http://aggregator.example/aggregators/agg-1/transformations> ;
+  aggr:serviceCollectionEndpoint <http://aggregator.example/aggregators/agg-1/services> .

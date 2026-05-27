@@ -1,0 +1,168 @@
+- id: AGGR-SVC-001
+  section: service-collection-endpoint
+  requirement: MUST
+  spec: spec.bs#service-collection-endpoint
+  profile: service
+  text: The service collection endpoint is discovered from configuration or Aggregator Description metadata.
+- id: AGGR-SVC-002
+  section: service-discovery
+  requirement: MUST
+  spec: spec.bs#service-discovery
+  profile: service
+  text: Service Collection HEAD returns 200 OK and an ETag.
+- id: AGGR-SVC-003
+  section: service-discovery
+  requirement: MUST
+  spec: spec.bs#service-discovery
+  profile: service
+  text: Service Collection GET returns 200 OK with the same ETag and a response body.
+- id: AGGR-SVC-004
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Service deployment POST returns 201 Created and a Location header.
+- id: AGGR-SVC-005
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Service deployment response body contains a conforming Service Description.
+- id: AGGR-SVC-006
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Service Collection ETag changes after a service is added.
+- id: AGGR-SVC-007
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Created service can be deleted with DELETE.
+- id: AGGR-SVC-008
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Service Collection ETag changes after a service is removed.
+- id: AGGR-SVC-009
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Invalid service deployment requests return 400 Bad Request.
+- id: AGGR-SVC-010
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Duplicate requested service URIs return 409 Conflict when applicable.
+- id: AGGR-SVC-011
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Unsupported service deployment content types return 415 Unsupported Media Type.
+- id: AGGR-SVC-012
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Service Collection advertises supported POST request formats with Accept-Post.
+- id: AGGR-SVC-013
+  section: service-discovery
+  requirement: MUST
+  spec: spec.bs#service-discovery
+  profile: service
+  text: Service Collection GET body conforms to the Service Collection RDF shape.
+- id: AGGR-SVC-014
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Created Service Description endpoint can be retrieved and conforms to the Service Description RDF shape.
+- id: AGGR-SVC-015
+  section: service-output
+  requirement: MUST
+  spec: spec.bs#service-output
+  profile: service
+  text: Service output endpoint links back to the Service Description with aggr:fromService.
+- id: AGGR-SVC-016
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Service Description endpoint advertises supported PATCH formats with Accept-Patch when PATCH checks are enabled.
+- id: AGGR-SVC-017
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: PATCH with an unsupported content type returns 415 Unsupported Media Type.
+- id: AGGR-SVC-018
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Malformed or semantically invalid PATCH requests return 400 Bad Request.
+- id: AGGR-SVC-019
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Valid PATCH requests return 200 OK with a conforming Service Description.
+- id: AGGR-SVC-020
+  section: service-endpoint
+  requirement: SHOULD
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: PATCH requests that modify Aggregator-managed fields return 400 Bad Request.
+- id: AGGR-SVC-021
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Malformed or semantically invalid PUT requests return 400 Bad Request.
+- id: AGGR-SVC-022
+  section: service-endpoint
+  requirement: MUST
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: Valid PUT requests return 200 OK with a conforming Service Description.
+- id: AGGR-SVC-023
+  section: service-endpoint
+  requirement: SHOULD
+  spec: spec.bs#service-endpoint
+  profile: service
+  text: PUT requests that modify Aggregator-managed fields return 400 Bad Request.
+- id: AGGR-SVC-024
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Instance-level Transformation Catalog changes after service creation when catalog checks are enabled.
+- id: AGGR-SVC-025
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Service creation with an Applied Function advertises an Applied Function in the instance-level Transformation Catalog.
+- id: AGGR-SVC-026
+  section: service-deployment
+  requirement: MUST
+  spec: spec.bs#service-deployment
+  profile: service
+  text: Equivalent Applied Functions do not create duplicate catalog entries.
+- id: AGGR-SVC-027
+  section: composite-service-deployment
+  requirement: MUST
+  spec: spec.bs#composite-service-deployment
+  profile: service
+  text: Composite transformations are advertised in the instance-level Transformation Catalog.
+- id: AGGR-SVC-028
+  section: composite-service-deployment
+  requirement: MUST
+  spec: spec.bs#composite-service-deployment
+  profile: service
+  text: Composite service descriptions perform the configured composite transformation.

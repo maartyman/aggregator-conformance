@@ -1,0 +1,17 @@
+services:
+  auth-lab:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4581"
+      PUBLIC_BASE_URL: "http://localhost:4581"
+    ports:
+      - "4581:4581"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4581/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20

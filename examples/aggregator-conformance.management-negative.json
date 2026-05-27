@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["management"],
+  "allowMutating": true,
+  "auth": {
+    "mode": "bearer",
+    "tokenEnv": "AGGREGATOR_CLIENT_TOKEN"
+  },
+  "management": {
+    "negative": {
+      "noneUpdateAggregator": "http://localhost:3000/aggregators/existing/",
+      "provisionUpdateAggregator": "http://localhost:3000/aggregators/existing/",
+      "authorizationCodeInvalidState": {},
+      "authorizationCodeMissingCode": {},
+      "authorizationCodeInvalidRedirectUri": {},
+      "authorizationCodeInvalidCode": {},
+      "deviceCodeInvalidState": {},
+      "invalidAggregator": "not-a-url",
+      "unknownAggregator": "http://localhost:3000/aggregators/missing/",
+      "unauthorizedAggregator": "http://localhost:3000/aggregators/other-user/"
+    }
+  }
+}

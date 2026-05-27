@@ -1,0 +1,18 @@
+- id: AGGR-RDF-001
+  section: server-level-transformation-catalog
+  requirement: MUST
+  spec: spec.bs#server-level-transformation-catalog
+  profile: rdf
+  text: The advertised server-level Transformation Catalog is retrievable.
+- id: AGGR-RDF-002
+  section: server-level-transformation-catalog
+  requirement: MUST
+  spec: spec.bs#server-level-transformation-catalog
+  profile: rdf
+  text: The advertised server-level Transformation Catalog is parseable as RDF.
+- id: AGGR-RDF-003
+  section: server-level-transformation-catalog
+  requirement: MUST
+  spec: spec.bs#server-level-transformation-catalog
+  profile: rdf
+  text: The advertised server-level Transformation Catalog satisfies the built-in transformation-catalog checks.

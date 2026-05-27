@@ -1,0 +1,21 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<http://aggregator.example/aggregators/agg-1/services/service-1>
+  a aggr:Service ;
+  a dcat:DataService ;
+  a prov:SoftwareAgent ;
+  aggr:performs <http://aggregator.example/transformations#QueryView> ;
+  aggr:provenanceLog <http://aggregator.example/aggregators/agg-1/services/service-1/provenance> ;
+  dcat:servesDataset <http://aggregator.example/aggregators/agg-1/services/service-1#dataset> .
+
+<http://aggregator.example/aggregators/agg-1/services/service-1#dataset>
+  a dcat:Dataset ;
+  aggr:forOutput <http://aggregator.example/transformations#Result> ;
+  dcat:distribution <http://aggregator.example/aggregators/agg-1/services/service-1#distribution> .
+
+<http://aggregator.example/aggregators/agg-1/services/service-1#distribution>
+  a dcat:Distribution ;
+  dcat:accessURL <http://aggregator.example/aggregators/agg-1/services/service-1/output> ;
+  dcat:accessService <http://aggregator.example/aggregators/agg-1/services/service-1> .

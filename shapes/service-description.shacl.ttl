@@ -1,0 +1,44 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aggr:ServiceShape
+  a sh:NodeShape ;
+  sh:targetClass aggr:Service ;
+  sh:class dcat:DataService ;
+  sh:class prov:SoftwareAgent ;
+  sh:property [
+    sh:path aggr:performs ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path dcat:servesDataset ;
+    sh:minCount 1 ;
+    sh:class dcat:Dataset
+  ] .
+
+aggr:ServiceDatasetShape
+  a sh:NodeShape ;
+  sh:targetClass dcat:Dataset ;
+  sh:property [
+    sh:path aggr:forOutput ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path dcat:distribution ;
+    sh:minCount 1 ;
+    sh:class dcat:Distribution
+  ] .
+
+aggr:ServiceDistributionShape
+  a sh:NodeShape ;
+  sh:targetClass dcat:Distribution ;
+  sh:property [
+    sh:path dcat:accessURL ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path dcat:accessService ;
+    sh:minCount 1
+  ] .

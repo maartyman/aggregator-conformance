@@ -1,0 +1,40 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix fno: <https://w3id.org/function/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aggr:ProvenanceLogShape
+  a sh:NodeShape ;
+  sh:targetClass aggr:ProvenanceLog ;
+  sh:property [
+    sh:path aggr:hasActivity ;
+    sh:minCount 1 ;
+    sh:class fno:Execution ;
+    sh:class prov:Activity
+  ] .
+
+aggr:ExecutionShape
+  a sh:NodeShape ;
+  sh:targetClass fno:Execution ;
+  sh:class prov:Activity ;
+  sh:property [
+    sh:path fno:executes ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path prov:associatedWith ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path prov:startedAtTime ;
+    sh:minCount 1
+  ] .
+
+aggr:GeneratedDatasetShape
+  a sh:NodeShape ;
+  sh:targetClass dcat:Dataset ;
+  sh:property [
+    sh:path prov:wasGeneratedBy ;
+    sh:class fno:Execution
+  ] .

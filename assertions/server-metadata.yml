@@ -1,0 +1,36 @@
+- id: AGGR-SERVER-001
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: The Aggregator Server Description is available at the server base URL.
+- id: AGGR-SERVER-002
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: The server description contains all required members.
+- id: AGGR-SERVER-003
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: Endpoint members are absolute URLs.
+- id: AGGR-SERVER-004
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: supported_management_flows only contains defined flow tokens.
+- id: AGGR-SERVER-005
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: supported_management_request_formats includes application/json, application/x-www-form-urlencoded, or both.
+- id: AGGR-SERVER-006
+  section: server-description
+  requirement: MUST
+  spec: spec.bs#server-description
+  profile: discovery
+  text: The version member is a semantic version string.

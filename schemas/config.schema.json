@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/config.schema.json",
+  "title": "Aggregator Conformance Config",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["baseUrl"],
+  "properties": {
+    "baseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "enum": ["discovery", "rdf", "management", "instance", "service", "security", "provenance"]
+      }
+    },
+    "report": {
+      "enum": ["text", "json", "junit"]
+    },
+    "allowMutating": {
+      "type": "boolean",
+      "description": "Must be true when config enables lifecycle checks that create, update, or delete resources."
+    },
+    "auth": {
+      "$ref": "#/$defs/auth"
+    },
+    "profileAuth": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/auth"
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "service": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "post": { "type": "boolean" },
+            "patch": { "type": "boolean" },
+            "put": { "type": "boolean" }
+          }
+        },
+        "provenance": { "type": "boolean" },
+        "managementFlows": {
+          "type": "array",
+          "items": {
+            "enum": ["none", "provision", "authorization_code", "device_code"]
+          }
+        },
+        "rdfSerializations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "aggregatorUrl": { "type": "string", "format": "uri" },
+    "serviceCollectionUrl": { "type": "string", "format": "uri" },
+    "serviceFixtures": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "validServiceRequest": { "type": "string" },
+        "invalidServiceRequest": { "type": "string" },
+        "duplicateServiceRequest": { "type": "string" },
+        "contentType": { "type": "string" },
+        "unsupportedContentType": { "type": "string" }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "management": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "auth": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mode": {
+          "enum": ["none", "bearer"]
+        },
+        "token": {
+          "type": "string"
+        },
+        "tokenEnv": {
+          "type": "string"
+        },
+        "tokenCommand": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            }
+          ]
+        },
+        "tokenCommandTimeoutMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

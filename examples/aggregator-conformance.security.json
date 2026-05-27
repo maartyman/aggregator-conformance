@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["security"],
+  "security": {
+    "protectedResourceUrl": "http://localhost:4580/protected",
+    "invalidToken": "invalid-rpt",
+    "validRpt": "valid-rpt"
+  }
+}

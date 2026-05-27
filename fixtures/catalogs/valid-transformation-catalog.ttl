@@ -1,0 +1,9 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix fno: <https://w3id.org/function/ontology#> .
+
+<http://aggregator.example/transformations>
+  a aggr:TransformationCatalog ;
+  aggr:hasTransformation <http://aggregator.example/transformations#QueryView> .
+
+<http://aggregator.example/transformations#QueryView>
+  a fno:Function .

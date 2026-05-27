@@ -1,0 +1,87 @@
+services:
+  oidc-issuer:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4582"
+      PUBLIC_BASE_URL: "http://localhost:4582"
+    ports:
+      - "4582:4582"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4582/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  upstream-as:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4583"
+      PUBLIC_BASE_URL: "http://localhost:4583"
+    ports:
+      - "4583:4583"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4583/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  aggregator-as:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4584"
+      PUBLIC_BASE_URL: "http://localhost:4584"
+    ports:
+      - "4584:4584"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4584/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  aggregator-rs:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4585"
+      PUBLIC_BASE_URL: "http://localhost:4585"
+      AS_URI: "http://localhost:4584"
+    ports:
+      - "4585:4585"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4585/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  upstream-rs:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: node ./docker/auth-lab/server.js
+    environment:
+      PORT: "4586"
+      PUBLIC_BASE_URL: "http://localhost:4586"
+      AS_URI: "http://localhost:4583"
+    ports:
+      - "4586:4586"
+    volumes:
+      - ./:/workspace:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:4586/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20

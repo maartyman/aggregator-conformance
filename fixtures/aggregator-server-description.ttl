@@ -1,0 +1,10 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+
+<http://aggregator.example/>
+  a aggr:AggregatorServer ;
+  aggr:registrationEndpoint <http://aggregator.example/registration> ;
+  aggr:supportedRegistrationType aggr:NoAuthFlow ;
+  aggr:registrationRequestFormatSupported "application/json" ;
+  aggr:specVersion "1.0.0" ;
+  aggr:clientIdentifier <http://aggregator.example/client.jsonld> ;
+  aggr:transformationCatalog <http://aggregator.example/transformations> .

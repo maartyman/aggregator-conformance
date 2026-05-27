@@ -1,0 +1,19 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "aggregatorUrl": "http://localhost:3000/aggregators/agg-1/",
+  "profiles": ["instance", "service", "provenance"],
+  "allowMutating": true,
+  "auth": {
+    "mode": "bearer",
+    "tokenEnv": "AGGREGATOR_CLIENT_TOKEN"
+  },
+  "serviceFixtures": {
+    "validServiceRequest": "./fixtures/service-requests/valid-service-request.ttl",
+    "invalidServiceRequest": "./fixtures/service-requests/missing-performs.ttl",
+    "duplicateServiceRequest": "./fixtures/service-requests/duplicate-service-request.ttl",
+    "contentType": "text/turtle"
+  },
+  "provenance": {
+    "serviceDescriptionUrl": "http://localhost:3000/aggregators/agg-1/services/service-1"
+  }
+}

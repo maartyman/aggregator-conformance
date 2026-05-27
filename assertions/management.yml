@@ -1,0 +1,306 @@
+- id: AGGR-MGMT-000
+  section: aggregator-management-endpoint
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint
+  profile: management
+  text: The management profile can load the server description and discover an absolute management endpoint.
+- id: AGGR-MGMT-001
+  section: aggregator-management-endpoint
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint
+  profile: management
+  text: The management endpoint responds with 415 Unsupported Media Type for unsupported request formats.
+- id: AGGR-MGMT-002
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Malformed JSON management POST requests receive 400 Bad Request.
+- id: AGGR-MGMT-003
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Unsupported management_flow values receive 400 Bad Request.
+- id: AGGR-MGMT-004
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Authenticated management GET returns 200 OK and a JSON array.
+- id: AGGR-MGMT-005
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Configured none-flow lifecycle checks only run when none is advertised.
+- id: AGGR-MGMT-006
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: none-flow POST creates an Aggregator Instance and returns an Aggregator Description URL.
+- id: AGGR-MGMT-007
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Successful management lifecycle responses do not leak tokens or credentials.
+- id: AGGR-MGMT-008
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET lists the Aggregator Instance created by the lifecycle check.
+- id: AGGR-MGMT-009
+  section: aggregator-management-endpoint-delete
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-delete
+  profile: management
+  text: Management DELETE removes the Aggregator Instance created by the lifecycle check.
+- id: AGGR-MGMT-010
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET no longer lists the Aggregator Instance after deletion.
+- id: AGGR-MGMT-011
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Configured provision-flow lifecycle checks only run when provision is advertised.
+- id: AGGR-MGMT-012
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: provision-flow POST creates an Aggregator Instance and returns an Aggregator Description URL.
+- id: AGGR-MGMT-013
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: provision-flow POST response includes provision-specific subject metadata.
+- id: AGGR-MGMT-014
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET lists the provisioned Aggregator Instance.
+- id: AGGR-MGMT-015
+  section: aggregator-management-endpoint-delete
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-delete
+  profile: management
+  text: Management DELETE removes the provisioned Aggregator Instance.
+- id: AGGR-MGMT-016
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET no longer lists the provisioned Aggregator Instance after deletion.
+- id: AGGR-MGMT-017
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Configured authorization_code checks only run when authorization_code is advertised.
+- id: AGGR-MGMT-018
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code start checks require an authorization_server configuration.
+- id: AGGR-MGMT-019
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code start request returns the required PKCE bootstrap fields.
+- id: AGGR-MGMT-020
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code start response does not leak confidential token or PKCE verifier material.
+- id: AGGR-MGMT-021
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Configured device_code checks only run when device_code is advertised.
+- id: AGGR-MGMT-022
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code start checks require an authorization_server configuration.
+- id: AGGR-MGMT-023
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code start request returns the required device authorization fields.
+- id: AGGR-MGMT-024
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code start response does not leak confidential device_code or token material.
+- id: AGGR-MGMT-025
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code poll before user authorization returns 202 Accepted when pending polling is enabled.
+- id: AGGR-MGMT-026
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish checks require code and redirect_uri configuration.
+- id: AGGR-MGMT-027
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish request creates an Aggregator Instance and returns an Aggregator Description URL.
+- id: AGGR-MGMT-028
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET lists the authorization_code-created Aggregator Instance.
+- id: AGGR-MGMT-029
+  section: aggregator-management-endpoint-delete
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-delete
+  profile: management
+  text: Management DELETE removes the authorization_code-created Aggregator Instance.
+- id: AGGR-MGMT-030
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET no longer lists the authorization_code-created Aggregator Instance after deletion.
+- id: AGGR-MGMT-031
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish response does not leak token or credential material.
+- id: AGGR-MGMT-032
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Successful device_code poll creates an Aggregator Instance and returns an Aggregator Description URL.
+- id: AGGR-MGMT-033
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Successful device_code poll responses do not leak device codes, tokens, or credential material.
+- id: AGGR-MGMT-034
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET lists the device_code-created Aggregator Instance.
+- id: AGGR-MGMT-035
+  section: aggregator-management-endpoint-delete
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-delete
+  profile: management
+  text: Management DELETE removes the device_code-created Aggregator Instance.
+- id: AGGR-MGMT-036
+  section: aggregator-management-endpoint-get
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-get
+  profile: management
+  text: Management GET no longer lists the device_code-created Aggregator Instance after deletion.
+- id: AGGR-MGMT-037
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code update finish replaces tokens for an existing Aggregator Instance and returns 200 OK.
+- id: AGGR-MGMT-038
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code update responses do not leak token or credential material.
+- id: AGGR-MGMT-039
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code update poll replaces tokens for an existing Aggregator Instance and returns 200 OK.
+- id: AGGR-MGMT-040
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code update responses do not leak device codes, tokens, or credential material.
+- id: AGGR-MGMT-041
+  section: aggregator-management-endpoint-post
+  requirement: SHOULD
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: none-flow update attempts with an aggregator member are rejected with 400 Bad Request.
+- id: AGGR-MGMT-042
+  section: aggregator-management-endpoint-post
+  requirement: SHOULD
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: provision-flow update attempts with an aggregator member are rejected with 400 Bad Request.
+- id: AGGR-MGMT-043
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish with an invalid state is rejected with 400 Bad Request.
+- id: AGGR-MGMT-044
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish missing code is rejected with 400 Bad Request.
+- id: AGGR-MGMT-045
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish with an invalid redirect_uri is rejected with 400 Bad Request.
+- id: AGGR-MGMT-046
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: device_code poll with an invalid or expired state is rejected with 400 Bad Request.
+- id: AGGR-MGMT-047
+  section: aggregator-management-endpoint
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint
+  profile: management
+  text: Requests for an unknown Aggregator Instance return 404 Not Found or 403 Forbidden.
+- id: AGGR-MGMT-048
+  section: aggregator-management-endpoint
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint
+  profile: management
+  text: Requests for an Aggregator Instance owned by another subject return 403 Forbidden.
+- id: AGGR-MGMT-049
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: authorization_code finish with an invalid code is rejected with 400 Bad Request.
+- id: AGGR-MGMT-050
+  section: aggregator-management-endpoint-post
+  requirement: MUST
+  spec: spec.bs#aggregator-management-endpoint-post
+  profile: management
+  text: Management requests with an invalid aggregator member are rejected with 400 Bad Request.

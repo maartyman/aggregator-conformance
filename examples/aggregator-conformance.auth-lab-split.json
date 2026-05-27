@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["security"],
+  "security": {
+    "protectedResourceUrl": "http://localhost:4585/resource",
+    "invalidToken": "invalid-rpt",
+    "expiredRpt": "expired-rpt",
+    "insufficientRpt": "insufficient-rpt",
+    "validRpt": "valid-rpt",
+    "authLab": {
+      "enabled": true,
+      "negative": true
+    },
+    "derivation": {
+      "enabled": true,
+      "upstreamUmaMetadataUrl": "http://localhost:4583/.well-known/uma2-configuration"
+    },
+    "scopeEnforcement": {
+      "enabled": true,
+      "collectionUrl": "http://localhost:4585/services"
+    }
+  }
+}

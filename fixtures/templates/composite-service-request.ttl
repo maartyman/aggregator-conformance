@@ -1,0 +1,12 @@
+@prefix aggr: <https://w3id.org/aggregator#> .
+@prefix ex: <http://example.org/> .
+@prefix fnoc: <https://w3id.org/function/vocabulary/composition#> .
+
+<> a aggr:ServiceDescription ;
+  aggr:performs <http://example.org/transformations#CompositeTransformation> ;
+  aggr:applies [
+    a fnoc:AppliedFunction ;
+    fnoc:applies <http://example.org/transformations#CompositeTransformation> ;
+    ex:input <http://example.org/source> ;
+    ex:parameter "replace-me"
+  ] .

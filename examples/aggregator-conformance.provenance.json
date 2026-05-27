@@ -1,0 +1,11 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["provenance"],
+  "provenance": {
+    "serviceDescriptionUrl": "http://localhost:3000/aggregators/agg-1/services/service-1"
+  },
+  "auth": {
+    "mode": "bearer",
+    "tokenEnv": "AGGREGATOR_CLIENT_TOKEN"
+  }
+}

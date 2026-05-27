@@ -1,0 +1,10 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aggr:ServiceCollectionShape
+  a sh:NodeShape ;
+  sh:targetClass aggr:ServiceCollection ;
+  sh:property [
+    sh:path aggr:hasService ;
+    sh:minCount 1
+  ] .

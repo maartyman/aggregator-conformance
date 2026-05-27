@@ -1,0 +1,33 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aggr:AggregatorServerDescriptionShape
+  a sh:NodeShape ;
+  sh:targetClass aggr:AggregatorServer ;
+  sh:property [
+    sh:path aggr:registrationEndpoint ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path aggr:supportedRegistrationType ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path aggr:registrationRequestFormatSupported ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path aggr:specVersion ;
+    sh:minCount 1
+  ] ;
+  sh:property [
+    sh:path aggr:clientIdentifier ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path aggr:transformationCatalog ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
+  ] .

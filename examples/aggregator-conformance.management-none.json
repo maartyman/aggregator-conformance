@@ -1,0 +1,11 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["management"],
+  "allowMutating": true,
+  "auth": {
+    "mode": "none"
+  },
+  "management": {
+    "lifecycleFlow": "none"
+  }
+}

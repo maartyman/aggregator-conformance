@@ -1,0 +1,12 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix fno: <https://w3id.org/function/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+aggr:TransformationCatalogShape
+  a sh:NodeShape ;
+  sh:targetClass aggr:TransformationCatalog ;
+  sh:property [
+    sh:path aggr:hasTransformation ;
+    sh:minCount 1 ;
+    sh:class fno:Function
+  ] .

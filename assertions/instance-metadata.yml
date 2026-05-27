@@ -1,0 +1,30 @@
+- id: AGGR-INST-001
+  section: aggregator-description
+  requirement: MUST
+  spec: spec.bs#aggregator-description
+  profile: instance
+  text: The Aggregator Description is accessible as JSON.
+- id: AGGR-INST-002
+  section: aggregator-description
+  requirement: MUST
+  spec: spec.bs#aggregator-description
+  profile: instance
+  text: The Aggregator Description contains required members.
+- id: AGGR-INST-003
+  section: aggregator-description
+  requirement: MUST
+  spec: spec.bs#aggregator-description
+  profile: instance
+  text: Advertised instance endpoint members are absolute URLs.
+- id: AGGR-INST-004
+  section: aggregator-description
+  requirement: MUST
+  spec: spec.bs#aggregator-description
+  profile: instance
+  text: Timestamp members use valid date-time lexical forms.
+- id: AGGR-INST-005
+  section: aggregator-description
+  requirement: MUST
+  spec: spec.bs#aggregator-description
+  profile: instance
+  text: login_status is a boolean.

@@ -1,0 +1,5 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+
+<http://aggregator.example/aggregators/agg-1/services/service-1/provenance>
+  a aggr:ProvenanceLog ;
+  aggr:hasActivity <http://aggregator.example/aggregators/agg-1/services/service-1/provenance#execution-1> .

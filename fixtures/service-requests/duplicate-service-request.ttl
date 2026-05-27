@@ -1,0 +1,5 @@
+@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+
+<http://aggregator.example/aggregators/agg-1/services/existing-service>
+  a aggr:Service ;
+  aggr:performs <http://aggregator.example/transformations#QueryView> .

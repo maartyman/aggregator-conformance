@@ -1,0 +1,21 @@
+{
+  "@context": {
+    "aggr": "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#",
+    "fno": "https://w3id.org/function/ontology#",
+    "hasTransformation": {
+      "@id": "aggr:hasTransformation",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "http://aggregator.example/transformations",
+      "@type": "aggr:TransformationCatalog",
+      "hasTransformation": "http://aggregator.example/transformations#QueryView"
+    },
+    {
+      "@id": "http://aggregator.example/transformations#QueryView",
+      "@type": "fno:Function"
+    }
+  ]
+}

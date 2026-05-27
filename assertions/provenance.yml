@@ -1,0 +1,24 @@
+- id: AGGR-PROV-001
+  section: service-provenance
+  requirement: MUST
+  spec: spec.bs#service-provenance
+  profile: provenance
+  text: The provenance profile can resolve a provenance log URL.
+- id: AGGR-PROV-002
+  section: service-provenance
+  requirement: MUST
+  spec: spec.bs#service-provenance
+  profile: provenance
+  text: The provenance log is retrievable.
+- id: AGGR-PROV-003
+  section: service-provenance
+  requirement: MUST
+  spec: spec.bs#service-provenance
+  profile: provenance
+  text: The provenance log is parseable as RDF.
+- id: AGGR-PROV-004
+  section: service-provenance
+  requirement: MUST
+  spec: spec.bs#service-provenance
+  profile: provenance
+  text: The provenance log satisfies the built-in provenance-log checks.

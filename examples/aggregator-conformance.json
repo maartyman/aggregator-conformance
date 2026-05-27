@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://localhost:3000/",
+  "profiles": ["discovery", "rdf", "management", "security"],
+  "auth": {
+    "mode": "none"
+  },
+  "security": {
+    "protectedResourceUrl": "http://localhost:3000/aggregators/agg-1/services"
+  }
+}
