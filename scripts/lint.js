@@ -4,7 +4,7 @@ import { readdir } from "node:fs/promises";
 import { spawn } from "node:child_process";
 
 const ROOT = new URL("../", import.meta.url);
-const JS_DIRS = ["src", "test", "scripts", "docker"];
+const JS_DIRS = ["src", "test", "scripts"];
 
 const files = [];
 for (const dir of JS_DIRS) {

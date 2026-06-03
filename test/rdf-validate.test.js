@@ -7,7 +7,7 @@ import { validateGraph } from "../src/validate/builtin-shapes.js";
 
 test("parseRdf parses a basic Turtle graph", async () => {
   const graph = await parseRdf(`
-    @prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
     @prefix fno: <https://w3id.org/function/ontology#> .
 
     <http://aggregator.example/transformations>
@@ -31,7 +31,7 @@ test("parseRdf parses a basic Turtle graph", async () => {
 
 test("validateGraph validates a transformation catalog", async () => {
   const graph = await parseRdf(`
-    @prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
     @prefix fno: <https://w3id.org/function/ontology#> .
 
     <http://aggregator.example/transformations>
@@ -44,6 +44,7 @@ test("validateGraph validates a transformation catalog", async () => {
   assert.deepEqual(await validateGraph("transformation-catalog", graph), {
     conforms: true,
     violations: [],
+    violationDetails: [],
   });
 });
 
@@ -55,6 +56,9 @@ test("validateFile reports invalid transformation catalog", async () => {
 
   assert.equal(result.conforms, false);
   assert.equal(result.violations.length, 1);
+  assert.equal(result.violationDetails.length, 1);
+  assert.equal(typeof result.violationDetails[0].message, "string");
+  assert.equal(result.violationDetails[0].severity?.includes("Violation"), true);
 });
 
 test("validateFile validates service collection and service description fixtures", async () => {

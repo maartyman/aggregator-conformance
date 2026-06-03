@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-002",
+  "status": "pass",
+  "test": "server-description-required-members"
+}

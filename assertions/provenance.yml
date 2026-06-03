@@ -1,24 +1,53 @@
-- id: AGGR-PROV-001
-  section: service-provenance
-  requirement: MUST
-  spec: spec.bs#service-provenance
-  profile: provenance
-  text: The provenance profile can resolve a provenance log URL.
-- id: AGGR-PROV-002
-  section: service-provenance
-  requirement: MUST
-  spec: spec.bs#service-provenance
-  profile: provenance
-  text: The provenance log is retrievable.
-- id: AGGR-PROV-003
-  section: service-provenance
-  requirement: MUST
-  spec: spec.bs#service-provenance
-  profile: provenance
-  text: The provenance log is parseable as RDF.
-- id: AGGR-PROV-004
-  section: service-provenance
-  requirement: MUST
-  spec: spec.bs#service-provenance
-  profile: provenance
-  text: The provenance log satisfies the built-in provenance-log checks.
+- id: "AGGR-PROV-001"
+  title: "The provenance profile can resolve a provenance log URL."
+  description: "From configuration or Service Description metadata, resolve the provenance log URL that the implementation exposes for the service under test."
+  section: "service-provenance"
+  requirement: "MUST"
+  spec: "spec.bs#service-provenance"
+  profile: "provenance"
+  level: "provenance"
+  requiresCapabilities: ["provenance.log"]
+  requiresInputs: ["provenanceLogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "The provenance profile can resolve a provenance log URL."
+- id: "AGGR-PROV-002"
+  title: "The provenance log is retrievable."
+  description: "Fetch the resolved provenance log URL and verify that an authorized caller can retrieve the provenance document."
+  section: "service-provenance"
+  requirement: "MUST"
+  spec: "spec.bs#service-provenance"
+  profile: "provenance"
+  level: "provenance"
+  requiresCapabilities: ["provenance.log"]
+  requiresInputs: ["provenanceLogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "The provenance log is retrievable."
+- id: "AGGR-PROV-003"
+  title: "The provenance log is parseable as RDF."
+  description: "Parse the retrieved provenance log using the advertised RDF serialization and fail the evidence if RDF parsing fails."
+  section: "service-provenance"
+  requirement: "MUST"
+  spec: "spec.bs#service-provenance"
+  profile: "provenance"
+  level: "provenance"
+  requiresCapabilities: ["provenance.log"]
+  requiresInputs: ["provenanceLogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "The provenance log is parseable as RDF."
+- id: "AGGR-PROV-004"
+  title: "The provenance log satisfies the built-in provenance-log checks."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the provenance-log SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "service-provenance"
+  requirement: "MUST"
+  spec: "spec.bs#service-provenance"
+  profile: "provenance"
+  level: "provenance"
+  requiresCapabilities: ["provenance.log"]
+  requiresInputs: ["provenanceLogRdf"]
+  testKind: "rdf-shape"
+  shape: "provenance-log"
+  examples: []
+  text: "The provenance log satisfies the built-in provenance-log checks."

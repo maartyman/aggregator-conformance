@@ -1,0 +1,17 @@
+implementation: failing-core-aggregator
+version: 1.0.0
+capabilities:
+  core.discovery: true
+  rdf.catalog: false
+  management.endpoint: false
+  instance.description: false
+  service.collection: false
+  service.description: false
+  service.create: false
+  service.delete: false
+  service.patch: false
+  service.put: false
+  provenance.log: false
+  security.uma: false
+inputs:
+  baseUrl: http://localhost:3000/

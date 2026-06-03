@@ -1,0 +1,17 @@
+{
+  "implementation": "failing-core-aggregator",
+  "version": "1.0.0",
+  "results": [
+    {
+      "assertion": "AGGR-SERVER-001",
+      "status": "pass",
+      "test": "server-description-available"
+    },
+    {
+      "assertion": "AGGR-SERVER-002",
+      "status": "fail",
+      "test": "server-description-required-members",
+      "message": "The server description did not include every required member."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-005",
+  "status": "pass",
+  "test": "server-description-management-request-formats"
+}

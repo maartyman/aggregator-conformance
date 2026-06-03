@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-006",
+  "status": "pass",
+  "test": "server-description-version-semver"
+}

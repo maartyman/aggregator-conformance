@@ -1,4 +1,4 @@
-@prefix aggr: <https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#> .
+@prefix aggr: <https://w3id.org/aggregator#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 aggr:AggregatorDescriptionShape

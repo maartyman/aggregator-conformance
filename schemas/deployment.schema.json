@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/deployment.schema.json",
+  "title": "Aggregator Conformance Deployment Descriptor",
+  "type": "object",
+  "required": ["implementation", "capabilities"],
+  "additionalProperties": true,
+  "properties": {
+    "implementation": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

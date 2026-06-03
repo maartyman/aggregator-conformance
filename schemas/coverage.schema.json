@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/coverage.schema.json",
+  "title": "Aggregator Conformance Coverage Manifest",
+  "type": "object",
+  "required": ["implementation", "covers"],
+  "additionalProperties": true,
+  "properties": {
+    "implementation": { "type": "string", "minLength": 1 },
+    "covers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tests"],
+        "additionalProperties": true,
+        "properties": {
+          "tests": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1
+          },
+          "file": { "type": "string" },
+          "command": { "type": "string" }
+        }
+      }
+    }
+  }
+}

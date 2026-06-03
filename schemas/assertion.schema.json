@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/assertion.schema.json",
+  "title": "Aggregator Conformance Assertion",
+  "type": "object",
+  "required": ["id", "section", "requirement", "spec", "profile", "text"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "section": { "type": "string" },
+    "requirement": { "enum": ["MUST", "SHOULD", "MAY", "DIAGNOSTIC"] },
+    "spec": { "type": "string" },
+    "profile": { "type": "string" },
+    "text": { "type": "string" },
+    "level": { "type": "string" },
+    "requiresCapabilities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "requiresInputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "testKind": { "type": "string" },
+    "shape": { "type": "string" },
+    "examples": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

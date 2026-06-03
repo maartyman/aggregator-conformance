@@ -1,0 +1,58 @@
+capabilities:
+  core.discovery:
+    description: The implementation exposes Aggregator Server metadata.
+    default: true
+  rdf.catalog:
+    description: The implementation exposes RDF resources such as Transformation Catalogs.
+    default: false
+  management.endpoint:
+    description: The implementation exposes the Aggregator Management endpoint.
+    default: false
+  management.none:
+    description: The implementation supports the none management flow.
+    default: false
+    dependsOn: [management.endpoint]
+  management.provision:
+    description: The implementation supports the provision management flow.
+    default: false
+    dependsOn: [management.endpoint]
+  management.authorization_code:
+    description: The implementation supports the authorization_code management flow.
+    default: false
+    dependsOn: [management.endpoint]
+  management.device_code:
+    description: The implementation supports the device_code management flow.
+    default: false
+    dependsOn: [management.endpoint]
+  instance.description:
+    description: The implementation exposes Aggregator Description resources.
+    default: false
+  service.collection:
+    description: The implementation exposes a Service Collection.
+    default: false
+  service.description:
+    description: The implementation exposes Service Description resources.
+    default: false
+    dependsOn: [service.collection]
+  service.create:
+    description: The implementation supports creating Aggregator Services.
+    default: false
+    dependsOn: [service.collection]
+  service.delete:
+    description: The implementation supports deleting Aggregator Services.
+    default: false
+    dependsOn: [service.collection]
+  service.patch:
+    description: The implementation supports PATCH updates for Aggregator Services.
+    default: false
+    dependsOn: [service.description]
+  service.put:
+    description: The implementation supports PUT replacement for Aggregator Services.
+    default: false
+    dependsOn: [service.description]
+  provenance.log:
+    description: The implementation exposes provenance logs for services.
+    default: false
+  security.uma:
+    description: The implementation enforces UMA/OIDC protected-resource behavior.
+    default: false

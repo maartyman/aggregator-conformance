@@ -1,6 +1,6 @@
 {
   "@context": {
-    "aggr": "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#",
+    "aggr": "https://w3id.org/aggregator#",
     "fno": "https://w3id.org/function/ontology#",
     "hasTransformation": {
       "@id": "aggr:hasTransformation",

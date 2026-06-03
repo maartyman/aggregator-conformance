@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/shape-manifest.schema.json",
+  "title": "Aggregator Conformance Shape Manifest",
+  "type": "object",
+  "required": ["shapes"],
+  "additionalProperties": false,
+  "properties": {
+    "shapes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "spec"],
+        "additionalProperties": true,
+        "properties": {
+          "path": { "type": "string" },
+          "spec": { "type": "string" },
+          "assertions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "contentTypes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

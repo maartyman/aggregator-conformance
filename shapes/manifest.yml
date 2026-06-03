@@ -1,0 +1,31 @@
+shapes:
+  aggregator-server-description:
+    path: aggregator-server-description.shacl.ttl
+    spec: spec.bs#server-description
+    assertions: [AGGR-SERVER-001, AGGR-SERVER-002]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]
+  aggregator-description:
+    path: aggregator-description.shacl.ttl
+    spec: spec.bs#aggregator-description
+    assertions: [AGGR-INST-001, AGGR-INST-002]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]
+  transformation-catalog:
+    path: transformation-catalog.shacl.ttl
+    spec: spec.bs#server-level-transformation-catalog
+    assertions: [AGGR-RDF-003]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]
+  service-collection:
+    path: service-collection.shacl.ttl
+    spec: spec.bs#service-discovery
+    assertions: [AGGR-SVC-013]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]
+  service-description:
+    path: service-description.shacl.ttl
+    spec: spec.bs#service-description
+    assertions: [AGGR-SVC-005, AGGR-SVC-014]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]
+  provenance-log:
+    path: provenance-log.shacl.ttl
+    spec: spec.bs#service-provenance
+    assertions: [AGGR-PROV-004]
+    contentTypes: [application/ld+json, text/turtle, application/n-triples]

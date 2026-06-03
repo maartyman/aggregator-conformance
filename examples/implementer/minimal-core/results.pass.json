@@ -1,0 +1,36 @@
+{
+  "implementation": "minimal-core-aggregator",
+  "version": "1.0.0",
+  "results": [
+    {
+      "assertion": "AGGR-SERVER-001",
+      "status": "pass",
+      "test": "server-description-available"
+    },
+    {
+      "assertion": "AGGR-SERVER-002",
+      "status": "pass",
+      "test": "server-description-required-members"
+    },
+    {
+      "assertion": "AGGR-SERVER-003",
+      "status": "pass",
+      "test": "server-description-endpoints-absolute"
+    },
+    {
+      "assertion": "AGGR-SERVER-004",
+      "status": "pass",
+      "test": "server-description-management-flow-tokens"
+    },
+    {
+      "assertion": "AGGR-SERVER-005",
+      "status": "pass",
+      "test": "server-description-management-request-formats"
+    },
+    {
+      "assertion": "AGGR-SERVER-006",
+      "status": "pass",
+      "test": "server-description-version-semver"
+    }
+  ]
+}

@@ -1,30 +1,67 @@
-- id: AGGR-INST-001
-  section: aggregator-description
-  requirement: MUST
-  spec: spec.bs#aggregator-description
-  profile: instance
-  text: The Aggregator Description is accessible as JSON.
-- id: AGGR-INST-002
-  section: aggregator-description
-  requirement: MUST
-  spec: spec.bs#aggregator-description
-  profile: instance
-  text: The Aggregator Description contains required members.
-- id: AGGR-INST-003
-  section: aggregator-description
-  requirement: MUST
-  spec: spec.bs#aggregator-description
-  profile: instance
-  text: Advertised instance endpoint members are absolute URLs.
-- id: AGGR-INST-004
-  section: aggregator-description
-  requirement: MUST
-  spec: spec.bs#aggregator-description
-  profile: instance
-  text: Timestamp members use valid date-time lexical forms.
-- id: AGGR-INST-005
-  section: aggregator-description
-  requirement: MUST
-  spec: spec.bs#aggregator-description
-  profile: instance
-  text: login_status is a boolean.
+- id: "AGGR-INST-001"
+  title: "The Aggregator Description is accessible as JSON."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the aggregator-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "aggregator-description"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-description"
+  profile: "instance"
+  level: "core"
+  requiresCapabilities: ["instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "rdf-shape"
+  shape: "aggregator-description"
+  examples: []
+  text: "The Aggregator Description is accessible as JSON."
+- id: "AGGR-INST-002"
+  title: "The Aggregator Description contains required members."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the aggregator-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "aggregator-description"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-description"
+  profile: "instance"
+  level: "core"
+  requiresCapabilities: ["instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "rdf-shape"
+  shape: "aggregator-description"
+  examples: []
+  text: "The Aggregator Description contains required members."
+- id: "AGGR-INST-003"
+  title: "Advertised instance endpoint members are absolute URLs."
+  description: "Inspect endpoint-valued members in the Aggregator Description and verify that every advertised instance endpoint is an absolute HTTP(S) URL."
+  section: "aggregator-description"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-description"
+  profile: "instance"
+  level: "core"
+  requiresCapabilities: ["instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "Advertised instance endpoint members are absolute URLs."
+- id: "AGGR-INST-004"
+  title: "Timestamp members use valid date-time lexical forms."
+  description: "Inspect timestamp-valued members in the Aggregator Description and verify that each value is a valid date-time lexical form."
+  section: "aggregator-description"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-description"
+  profile: "instance"
+  level: "core"
+  requiresCapabilities: ["instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "Timestamp members use valid date-time lexical forms."
+- id: "AGGR-INST-005"
+  title: "login_status is a boolean."
+  description: "Inspect login_status in the Aggregator Description and verify that the value is a JSON boolean, not a string or numeric substitute."
+  section: "aggregator-description"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-description"
+  profile: "instance"
+  level: "core"
+  requiresCapabilities: ["instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "login_status is a boolean."

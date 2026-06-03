@@ -1,31 +1,5 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { normalizeConfig, validateConfig } from "./validate-config.js";
-
-export async function loadConfig({ configPath, baseUrl, profiles = [], report }) {
-  const fromFile = configPath ? await readConfigFile(configPath) : {};
-  const merged = {
-    ...fromFile,
-    ...(baseUrl ? { baseUrl } : {}),
-    ...(profiles.length > 0 ? { profiles } : {}),
-    ...(report ? { report } : {}),
-  };
-
-  if (!merged.baseUrl) {
-    throw new Error("Missing baseUrl. Provide --base-url or a config file with baseUrl.");
-  }
-
-  const config = normalizeConfig({
-    ...merged,
-    baseUrl: normalizeBaseUrl(merged.baseUrl),
-  });
-  const validation = validateConfig(config);
-  if (!validation.valid) {
-    throw new Error(`Invalid config:\n- ${validation.errors.join("\n- ")}`);
-  }
-
-  return config;
-}
 
 export async function readConfigFile(configPath) {
   const body = await readFile(configPath, "utf8");
@@ -39,15 +13,7 @@ export async function readConfigFile(configPath) {
     return parseSimpleYaml(body);
   }
 
-  throw new Error(`Unsupported config extension: ${ext || "(none)"}`);
-}
-
-function normalizeBaseUrl(value) {
-  const url = new URL(value);
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new Error(`baseUrl must use http or https: ${value}`);
-  }
-  return url.href;
+  throw new Error(`Unsupported file extension: ${ext || "(none)"}`);
 }
 
 export function parseSimpleYaml(body) {
@@ -69,7 +35,7 @@ export function parseSimpleYaml(body) {
 
     if (line.startsWith("- ")) {
       if (!Array.isArray(parent)) {
-        throw new Error("Unsupported YAML list placement. Use JSON for complex configs.");
+        throw new Error("Unsupported YAML list placement. Use JSON for complex files.");
       }
       parent.push(parseScalar(line.slice(2)));
       continue;

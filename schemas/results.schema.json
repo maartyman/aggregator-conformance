@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/results.schema.json",
+  "title": "Aggregator Conformance Results",
+  "type": "object",
+  "required": ["implementation", "results"],
+  "additionalProperties": true,
+  "properties": {
+    "implementation": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["assertion", "status"],
+        "additionalProperties": true,
+        "properties": {
+          "assertion": { "type": "string", "minLength": 1 },
+          "status": {
+            "enum": ["pass", "fail", "skip", "not-applicable", "error"]
+          },
+          "test": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-001",
+  "status": "pass",
+  "test": "server-description-available"
+}

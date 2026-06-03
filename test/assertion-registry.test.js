@@ -1,16 +1,13 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import {
   assertKnownAssertionIds,
   enrichResultsWithAssertions,
   extractAssertionIds,
-  findUnexercisedAssertions,
   listAssertions,
   loadAssertionRegistry,
   parseAssertionYaml,
 } from "../src/assertions/registry.js";
-import { renderJsonReport } from "../src/report/json.js";
 
 test("loadAssertionRegistry loads assertion metadata by ID", async () => {
   const registry = await loadAssertionRegistry();
@@ -20,6 +17,11 @@ test("loadAssertionRegistry loads assertion metadata by ID", async () => {
   assert.equal(assertion.section, "server-description");
   assert.equal(assertion.requirement, "MUST");
   assert.equal(assertion.spec, "spec.bs#server-description");
+  assert.equal(assertion.level, "core");
+  assert.deepEqual(assertion.requiresCapabilities, ["core.discovery"]);
+  assert.deepEqual(assertion.requiresInputs, ["serverDescription"]);
+  assert.equal(assertion.testKind, "rdf-shape");
+  assert.equal(assertion.shape, "aggregator-server-description");
 });
 
 test("parseAssertionYaml rejects unsupported lines", () => {
@@ -29,13 +31,30 @@ test("parseAssertionYaml rejects unsupported lines", () => {
   );
 });
 
-test("assertKnownAssertionIds fails on emitted IDs that are not registered", async () => {
+test("parseAssertionYaml parses inline array metadata", () => {
+  const [assertion] = parseAssertionYaml(`
+- id: AGGR-TEST-001
+  requiresCapabilities: ["service.collection", "service.delete"]
+  examples: []
+`, "inline.yml");
+
+  assert.deepEqual(assertion.requiresCapabilities, ["service.collection", "service.delete"]);
+  assert.deepEqual(assertion.examples, []);
+});
+
+test("assertKnownAssertionIds fails on emitted AGGR IDs that are not registered", async () => {
   const registry = await loadAssertionRegistry();
 
   assert.throws(
     () => assertKnownAssertionIds([{ id: "AGGR-TEST-999", status: "pass", message: "unknown" }], registry),
-    /Unknown assertion ID emitted by profile code: AGGR-TEST-999/,
+    /Unknown assertion ID emitted by conformance code: AGGR-TEST-999/,
   );
+});
+
+test("assertKnownAssertionIds ignores non-catalog IDs", async () => {
+  const registry = await loadAssertionRegistry();
+
+  assert.doesNotThrow(() => assertKnownAssertionIds([{ id: "LOCAL-001", status: "pass" }], registry));
 });
 
 test("enrichResultsWithAssertions adds report metadata", async () => {
@@ -55,18 +74,6 @@ test("enrichResultsWithAssertions adds report metadata", async () => {
   });
 });
 
-test("JSON reports include assertion metadata when results are enriched", async () => {
-  const registry = await loadAssertionRegistry();
-  const results = enrichResultsWithAssertions(
-    [{ id: "AGGR-SERVER-001", status: "pass", message: "loaded" }],
-    registry,
-  );
-  const report = JSON.parse(renderJsonReport(results));
-
-  assert.equal(report.results[0].assertion.requirement, "MUST");
-  assert.equal(report.results[0].assertion.spec, "spec.bs#server-description");
-});
-
 test("listAssertions filters by profile and section", async () => {
   const registry = await loadAssertionRegistry();
   const assertions = listAssertions(registry, {
@@ -84,18 +91,9 @@ test("listAssertions filters by profile and section", async () => {
   ]);
 });
 
-test("registered assertions and profile code stay in sync", async () => {
-  const registry = await loadAssertionRegistry();
-  const exercisedIds = new Set();
-  const files = await readdir(new URL("../src/profiles/", import.meta.url));
-
-  for (const file of files.filter((name) => name.endsWith(".js"))) {
-    const body = await readFile(new URL(`../src/profiles/${file}`, import.meta.url), "utf8");
-    for (const id of extractAssertionIds(body)) {
-      exercisedIds.add(id);
-    }
-  }
-
-  assertKnownAssertionIds([...exercisedIds].map((id) => ({ id })), registry);
-  assert.deepEqual(findUnexercisedAssertions(exercisedIds, registry), []);
+test("extractAssertionIds only returns catalog assertion IDs", () => {
+  assert.deepEqual(
+    extractAssertionIds("AGGR-SERVER-001 LOCAL-001 AGGR-SVC-007"),
+    ["AGGR-SERVER-001", "AGGR-SVC-007"],
+  );
 });

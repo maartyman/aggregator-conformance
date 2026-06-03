@@ -1,0 +1,11 @@
+implementation: failing-core-aggregator
+covers:
+  AGGR-SERVER-001:
+    tests: [server-description-available]
+    file: tests/conformance/server-description.test.js
+  AGGR-SERVER-002:
+    tests: [server-description-required-members]
+    file: tests/conformance/server-description.test.js
+  AGGR-SERVER-003:
+    tests: [server-description-endpoints-absolute]
+    file: tests/conformance/server-description.test.js

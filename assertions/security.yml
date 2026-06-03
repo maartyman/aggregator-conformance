@@ -1,150 +1,325 @@
-- id: AGGR-SEC-001
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: The security profile has a protected Aggregator resource to probe.
-- id: AGGR-SEC-002
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A request without an RPT receives 401 Unauthorized.
-- id: AGGR-SEC-003
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A 401 response for a missing RPT includes a valid UMA WWW-Authenticate challenge.
-- id: AGGR-SEC-004
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A request with an explicitly invalid bearer token is rejected.
-- id: AGGR-SEC-005
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A request with a configured valid RPT can access the protected resource.
-- id: AGGR-SEC-006
-  section: aggregator-security-model
-  requirement: MUST
-  spec: spec.bs#aggregator-security-model
-  profile: security
-  text: The UMA Authorization Server metadata exposes usable token and introspection endpoints.
-- id: AGGR-SEC-007
-  section: aggregator-security-model
-  requirement: MUST
-  spec: spec.bs#aggregator-security-model
-  profile: security
-  text: The UMA ticket grant can exchange a challenge ticket for an RPT in the auth lab.
-- id: AGGR-SEC-008
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A request with a configured expired RPT is rejected.
-- id: AGGR-SEC-009
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: A request with a configured insufficient-scope RPT is rejected.
-- id: AGGR-SEC-010
-  section: aggregator-security-model
-  requirement: MUST
-  spec: spec.bs#aggregator-security-model
-  profile: security
-  text: RPT introspection reports a configured valid RPT as active.
-- id: AGGR-SEC-011
-  section: aggregator-security-model
-  requirement: MUST
-  spec: spec.bs#aggregator-security-model
-  profile: security
-  text: RPT introspection reports a configured invalid or expired RPT as inactive.
-- id: AGGR-SEC-012
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: The upstream Authorization Server can request a transformation-description claim with UMA need_info.
-- id: AGGR-SEC-013
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: A successful derivation-creation token response includes derivation_resource_id and management_access_token.
-- id: AGGR-SEC-014
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: The Aggregator Authorization Server can request derivation-access claims with UMA need_info.
-- id: AGGR-SEC-015
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: An upstream access token claim can be exchanged for an RPT for a derived resource.
-- id: AGGR-SEC-016
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: The management_access_token can inspect the linked derivation_resource_id resource.
-- id: AGGR-SEC-017
-  section: service-discovery
-  requirement: MUST
-  spec: spec.bs#service-discovery
-  profile: security
-  text: Service collection read access requires a read-scoped RPT.
-- id: AGGR-SEC-018
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: security
-  text: Service creation requires a create-scoped RPT.
-- id: AGGR-SEC-019
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: security
-  text: Service update requires an update-scoped RPT.
-- id: AGGR-SEC-020
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: security
-  text: Service deletion requires a delete-scoped RPT.
-- id: AGGR-SEC-021
-  section: aggregator-security-model
-  requirement: MUST
-  spec: spec.bs#aggregator-security-model
-  profile: security
-  text: Invalid UMA tickets are rejected by the token endpoint.
-- id: AGGR-SEC-022
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: Derivation creation rejects missing or invalid transformation-description claims.
-- id: AGGR-SEC-023
-  section: serving-flow
-  requirement: MUST
-  spec: spec.bs#serving-flow
-  profile: security
-  text: Derived-resource RPT exchange rejects missing or invalid upstream access token claims.
-- id: AGGR-SEC-024
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: Invalid management_access_token values cannot inspect derivation_resource_id resources.
-- id: AGGR-SEC-025
-  section: requesting-flow
-  requirement: MUST
-  spec: spec.bs#requesting-flow
-  profile: security
-  text: management_access_token values cannot create unrelated resource registration entries.
+- id: "AGGR-SEC-001"
+  title: "The security profile identifies a protected Aggregator resource."
+  description: "Identify a protected Aggregator resource for the implementation and use it as the target for UMA/OIDC security evidence."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The security profile identifies a protected Aggregator resource."
+- id: "AGGR-SEC-002"
+  title: "A request without an RPT receives 401 Unauthorized."
+  description: "Request the protected Aggregator resource without an RPT and verify that the implementation returns 401 Unauthorized."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A request without an RPT receives 401 Unauthorized."
+- id: "AGGR-SEC-003"
+  title: "A 401 response for a missing RPT includes a valid UMA WWW-Authenticate challenge."
+  description: "Inspect the 401 response for missing RPT access and verify that the WWW-Authenticate header contains a valid UMA challenge with the required parameters."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A 401 response for a missing RPT includes a valid UMA WWW-Authenticate challenge."
+- id: "AGGR-SEC-004"
+  title: "A request with an explicitly invalid bearer token is rejected."
+  description: "Request the protected resource with an explicitly invalid bearer token and verify that access is rejected."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A request with an explicitly invalid bearer token is rejected."
+- id: "AGGR-SEC-005"
+  title: "A request with a configured valid RPT can access the protected resource."
+  description: "Request the protected resource with a valid RPT carrying the required scopes and verify that access succeeds."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A request with a configured valid RPT can access the protected resource."
+- id: "AGGR-SEC-006"
+  title: "The UMA Authorization Server metadata exposes usable token and introspection endpoints."
+  description: "Fetch UMA Authorization Server metadata and verify that usable token and introspection endpoints are advertised."
+  section: "aggregator-security-model"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-security-model"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The UMA Authorization Server metadata exposes usable token and introspection endpoints."
+- id: "AGGR-SEC-007"
+  title: "The UMA ticket grant can exchange a challenge ticket for an RPT."
+  description: "Exchange a valid UMA permission ticket for an RPT and verify that the token endpoint returns a usable RPT."
+  section: "aggregator-security-model"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-security-model"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The UMA ticket grant can exchange a challenge ticket for an RPT."
+- id: "AGGR-SEC-008"
+  title: "A request with a configured expired RPT is rejected."
+  description: "Request the protected resource with an expired RPT and verify that the implementation rejects access."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A request with a configured expired RPT is rejected."
+- id: "AGGR-SEC-009"
+  title: "A request with a configured insufficient-scope RPT is rejected."
+  description: "Request the protected resource with an RPT that lacks required scopes and verify that the implementation rejects access."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A request with a configured insufficient-scope RPT is rejected."
+- id: "AGGR-SEC-010"
+  title: "RPT introspection reports a configured valid RPT as active."
+  description: "Introspect a valid RPT and verify that the Authorization Server reports it as active."
+  section: "aggregator-security-model"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-security-model"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "RPT introspection reports a configured valid RPT as active."
+- id: "AGGR-SEC-011"
+  title: "RPT introspection reports a configured invalid or expired RPT as inactive."
+  description: "Request the protected resource with an expired RPT and verify that the implementation rejects access."
+  section: "aggregator-security-model"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-security-model"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "RPT introspection reports a configured invalid or expired RPT as inactive."
+- id: "AGGR-SEC-012"
+  title: "The upstream Authorization Server can request a transformation-description claim with UMA need_info."
+  description: "Exercise the UMA need_info flow described by this assertion and verify that the Authorization Server requests the required claim type."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The upstream Authorization Server can request a transformation-description claim with UMA need_info."
+- id: "AGGR-SEC-013"
+  title: "A successful derivation-creation token response includes derivation_resource_id and management_access_token."
+  description: "Complete derivation creation and verify that the token response includes both derivation_resource_id and management_access_token."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "A successful derivation-creation token response includes derivation_resource_id and management_access_token."
+- id: "AGGR-SEC-014"
+  title: "The Aggregator Authorization Server can request derivation-access claims with UMA need_info."
+  description: "Exercise the UMA need_info flow described by this assertion and verify that the Authorization Server requests the required claim type."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The Aggregator Authorization Server can request derivation-access claims with UMA need_info."
+- id: "AGGR-SEC-015"
+  title: "An upstream access token claim can be exchanged for an RPT for a derived resource."
+  description: "Exchange an upstream access token claim for a derived-resource RPT and verify that the resulting RPT can be used only for the intended derived resource."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "An upstream access token claim can be exchanged for an RPT for a derived resource."
+- id: "AGGR-SEC-016"
+  title: "The management_access_token can inspect the linked derivation_resource_id resource."
+  description: "Complete derivation creation and verify that the token response includes both derivation_resource_id and management_access_token."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "The management_access_token can inspect the linked derivation_resource_id resource."
+- id: "AGGR-SEC-017"
+  title: "Service collection read access requires a read-scoped RPT."
+  description: "Attempt Service Collection read access with and without a read-scoped RPT and verify that only the read-scoped RPT is accepted."
+  section: "service-discovery"
+  requirement: "MUST"
+  spec: "spec.bs#service-discovery"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Service collection read access requires a read-scoped RPT."
+- id: "AGGR-SEC-018"
+  title: "Service creation requires a create-scoped RPT."
+  description: "Attempt service creation with and without a create-scoped RPT and verify that only the create-scoped RPT is accepted."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Service creation requires a create-scoped RPT."
+- id: "AGGR-SEC-019"
+  title: "Service update requires an update-scoped RPT."
+  description: "Attempt service update with and without an update-scoped RPT and verify that only the update-scoped RPT is accepted."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Service update requires an update-scoped RPT."
+- id: "AGGR-SEC-020"
+  title: "Service deletion requires a delete-scoped RPT."
+  description: "Attempt service deletion with and without a delete-scoped RPT and verify that only the delete-scoped RPT is accepted."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Service deletion requires a delete-scoped RPT."
+- id: "AGGR-SEC-021"
+  title: "Invalid UMA tickets are rejected by the token endpoint."
+  description: "Submit an invalid UMA ticket to the token endpoint and verify that it is rejected without issuing an RPT."
+  section: "aggregator-security-model"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-security-model"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Invalid UMA tickets are rejected by the token endpoint."
+- id: "AGGR-SEC-022"
+  title: "Derivation creation rejects missing or invalid transformation-description claims."
+  description: "Submit the missing or invalid claim case described by this assertion and verify that the Authorization Server rejects the exchange."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Derivation creation rejects missing or invalid transformation-description claims."
+- id: "AGGR-SEC-023"
+  title: "Derived-resource RPT exchange rejects missing or invalid upstream access token claims."
+  description: "Exchange an upstream access token claim for a derived-resource RPT and verify that the resulting RPT can be used only for the intended derived resource."
+  section: "serving-flow"
+  requirement: "MUST"
+  spec: "spec.bs#serving-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Derived-resource RPT exchange rejects missing or invalid upstream access token claims."
+- id: "AGGR-SEC-024"
+  title: "Invalid management_access_token values cannot inspect derivation_resource_id resources."
+  description: "Complete derivation creation and verify that the token response includes both derivation_resource_id and management_access_token."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Invalid management_access_token values cannot inspect derivation_resource_id resources."
+- id: "AGGR-SEC-025"
+  title: "management_access_token values cannot create unrelated resource registration entries."
+  description: "Attempt to use a management_access_token to create an unrelated resource registration and verify that the Authorization Server rejects the operation."
+  section: "requesting-flow"
+  requirement: "MUST"
+  spec: "spec.bs#requesting-flow"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma"]
+  requiresInputs: ["protectedResourceUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "management_access_token values cannot create unrelated resource registration entries."

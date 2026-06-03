@@ -7,7 +7,7 @@ export function parseArgs(argv) {
     };
   }
 
-  const [command = "test", ...rest] = argv;
+  const [command = "help", ...rest] = argv;
   const options = {
     command,
     profiles: [],
@@ -16,10 +16,19 @@ export function parseArgs(argv) {
   for (let index = 0; index < rest.length; index += 1) {
     const arg = rest[index];
 
-    if (arg === "--config") {
-      options.configPath = rest[++index];
-    } else if (arg === "--base-url") {
-      options.baseUrl = rest[++index];
+    if (arg === "--deployment") {
+      options.deploymentPath = rest[++index];
+    } else if (arg === "--coverage") {
+      options.coveragePath = rest[++index];
+    } else if (arg === "--results") {
+      options.resultsPaths = [...options.resultsPaths ?? [], rest[++index]];
+      options.resultsPath = options.resultsPaths.at(-1);
+    } else if (arg === "--output") {
+      options.outputPath = rest[++index];
+    } else if (arg === "--implementation") {
+      options.implementation = rest[++index];
+    } else if (arg === "--version") {
+      options.version = rest[++index];
     } else if (arg === "--profile") {
       options.profiles.push(rest[++index]);
     } else if (arg === "--report") {
@@ -30,12 +39,16 @@ export function parseArgs(argv) {
       options.section = rest[++index];
     } else if (arg === "--content-type") {
       options.contentType = rest[++index];
+    } else if (arg === "--input") {
+      options.filePath = rest[++index];
+    } else if (arg === "--assertion") {
+      options.assertion = rest[++index];
+    } else if (arg === "--result") {
+      options.resultPath = rest[++index];
     } else if (arg === "--help" || arg === "-h") {
       options.help = true;
-    } else if (options.command === "config" && !options.subcommand) {
+    } else if (["assertions", "capabilities", "catalog", "convert", "shapes", "results"].includes(options.command) && !options.subcommand) {
       options.subcommand = arg;
-    } else if (options.command === "validate" && !options.filePath) {
-      options.filePath = arg;
     } else {
       throw new Error(`Unknown argument: ${arg}`);
     }

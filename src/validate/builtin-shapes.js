@@ -28,22 +28,33 @@ export async function validateGraph(shape, graph) {
   });
   const validator = new SHACLValidator(shapes);
   const report = await validator.validate(graph.dataset);
-  const violations = report.results.map(formatShaclResult);
+  const violationDetails = report.results.map(formatShaclResult);
 
   return {
     conforms: report.conforms,
-    violations,
+    violations: violationDetails.map(formatViolationMessage),
+    violationDetails,
   };
 }
 
 function formatShaclResult(result) {
-  const message = result.message?.map?.((term) => term.value).join("; ") || "SHACL constraint violation";
-  const focusNode = result.focusNode?.value;
-  const path = result.path?.value;
+  return {
+    message: result.message?.map?.((term) => term.value).join("; ") || "SHACL constraint violation",
+    focusNode: result.focusNode?.value,
+    path: result.path?.value,
+    severity: result.severity?.value,
+    sourceConstraintComponent: result.sourceConstraintComponent?.value,
+    sourceShape: result.sourceShape?.value,
+    value: result.value?.value,
+  };
+}
+
+function formatViolationMessage(violation) {
   return [
-    message,
-    focusNode ? `focusNode=${focusNode}` : undefined,
-    path ? `path=${path}` : undefined,
+    violation.message,
+    violation.focusNode ? `focusNode=${violation.focusNode}` : undefined,
+    violation.path ? `path=${violation.path}` : undefined,
+    violation.severity ? `severity=${violation.severity}` : undefined,
   ].filter(Boolean).join(" ");
 }
 

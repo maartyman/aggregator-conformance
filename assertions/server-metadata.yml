@@ -1,36 +1,80 @@
-- id: AGGR-SERVER-001
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: The Aggregator Server Description is available at the server base URL.
-- id: AGGR-SERVER-002
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: The server description contains all required members.
-- id: AGGR-SERVER-003
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: Endpoint members are absolute URLs.
-- id: AGGR-SERVER-004
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: supported_management_flows only contains defined flow tokens.
-- id: AGGR-SERVER-005
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: supported_management_request_formats includes application/json, application/x-www-form-urlencoded, or both.
-- id: AGGR-SERVER-006
-  section: server-description
-  requirement: MUST
-  spec: spec.bs#server-description
-  profile: discovery
-  text: The version member is a semantic version string.
+- id: "AGGR-SERVER-001"
+  title: "The Aggregator Server Description is available at the server base URL."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the aggregator-server-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "rdf-shape"
+  shape: "aggregator-server-description"
+  examples: []
+  text: "The Aggregator Server Description is available at the server base URL."
+- id: "AGGR-SERVER-002"
+  title: "The server description contains all required members."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the aggregator-server-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "rdf-shape"
+  shape: "aggregator-server-description"
+  examples: []
+  text: "The server description contains all required members."
+- id: "AGGR-SERVER-003"
+  title: "Endpoint members are absolute URLs."
+  description: "Inspect all endpoint-valued members in the Aggregator Server Description and verify that each one is an absolute HTTP(S) URL."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "Endpoint members are absolute URLs."
+- id: "AGGR-SERVER-004"
+  title: "supported_management_flows only contains defined flow tokens."
+  description: "Inspect supported_management_flows and verify that every advertised flow token is one of the flow values defined by the specification."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "supported_management_flows only contains defined flow tokens."
+- id: "AGGR-SERVER-005"
+  title: "supported_management_request_formats includes application/json, application/x-www-form-urlencoded, or both."
+  description: "Inspect supported_management_request_formats and verify that the implementation advertises application/json, application/x-www-form-urlencoded, or both as supported request formats."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "supported_management_request_formats includes application/json, application/x-www-form-urlencoded, or both."
+- id: "AGGR-SERVER-006"
+  title: "The version member is a semantic version string."
+  description: "Inspect the server description version member and verify that it uses a valid semantic-version lexical form."
+  section: "server-description"
+  requirement: "MUST"
+  spec: "spec.bs#server-description"
+  profile: "discovery"
+  level: "core"
+  requiresCapabilities: ["core.discovery"]
+  requiresInputs: ["serverDescription"]
+  testKind: "behavioral"
+  examples: []
+  text: "The version member is a semantic version string."

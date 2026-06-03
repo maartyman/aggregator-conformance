@@ -1,306 +1,663 @@
-- id: AGGR-MGMT-000
-  section: aggregator-management-endpoint
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint
-  profile: management
-  text: The management profile can load the server description and discover an absolute management endpoint.
-- id: AGGR-MGMT-001
-  section: aggregator-management-endpoint
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint
-  profile: management
-  text: The management endpoint responds with 415 Unsupported Media Type for unsupported request formats.
-- id: AGGR-MGMT-002
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Malformed JSON management POST requests receive 400 Bad Request.
-- id: AGGR-MGMT-003
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Unsupported management_flow values receive 400 Bad Request.
-- id: AGGR-MGMT-004
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Authenticated management GET returns 200 OK and a JSON array.
-- id: AGGR-MGMT-005
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Configured none-flow lifecycle checks only run when none is advertised.
-- id: AGGR-MGMT-006
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: none-flow POST creates an Aggregator Instance and returns an Aggregator Description URL.
-- id: AGGR-MGMT-007
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Successful management lifecycle responses do not leak tokens or credentials.
-- id: AGGR-MGMT-008
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET lists the Aggregator Instance created by the lifecycle check.
-- id: AGGR-MGMT-009
-  section: aggregator-management-endpoint-delete
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-delete
-  profile: management
-  text: Management DELETE removes the Aggregator Instance created by the lifecycle check.
-- id: AGGR-MGMT-010
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET no longer lists the Aggregator Instance after deletion.
-- id: AGGR-MGMT-011
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Configured provision-flow lifecycle checks only run when provision is advertised.
-- id: AGGR-MGMT-012
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: provision-flow POST creates an Aggregator Instance and returns an Aggregator Description URL.
-- id: AGGR-MGMT-013
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: provision-flow POST response includes provision-specific subject metadata.
-- id: AGGR-MGMT-014
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET lists the provisioned Aggregator Instance.
-- id: AGGR-MGMT-015
-  section: aggregator-management-endpoint-delete
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-delete
-  profile: management
-  text: Management DELETE removes the provisioned Aggregator Instance.
-- id: AGGR-MGMT-016
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET no longer lists the provisioned Aggregator Instance after deletion.
-- id: AGGR-MGMT-017
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Configured authorization_code checks only run when authorization_code is advertised.
-- id: AGGR-MGMT-018
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code start checks require an authorization_server configuration.
-- id: AGGR-MGMT-019
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code start request returns the required PKCE bootstrap fields.
-- id: AGGR-MGMT-020
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code start response does not leak confidential token or PKCE verifier material.
-- id: AGGR-MGMT-021
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Configured device_code checks only run when device_code is advertised.
-- id: AGGR-MGMT-022
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code start checks require an authorization_server configuration.
-- id: AGGR-MGMT-023
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code start request returns the required device authorization fields.
-- id: AGGR-MGMT-024
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code start response does not leak confidential device_code or token material.
-- id: AGGR-MGMT-025
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code poll before user authorization returns 202 Accepted when pending polling is enabled.
-- id: AGGR-MGMT-026
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish checks require code and redirect_uri configuration.
-- id: AGGR-MGMT-027
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish request creates an Aggregator Instance and returns an Aggregator Description URL.
-- id: AGGR-MGMT-028
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET lists the authorization_code-created Aggregator Instance.
-- id: AGGR-MGMT-029
-  section: aggregator-management-endpoint-delete
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-delete
-  profile: management
-  text: Management DELETE removes the authorization_code-created Aggregator Instance.
-- id: AGGR-MGMT-030
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET no longer lists the authorization_code-created Aggregator Instance after deletion.
-- id: AGGR-MGMT-031
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish response does not leak token or credential material.
-- id: AGGR-MGMT-032
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Successful device_code poll creates an Aggregator Instance and returns an Aggregator Description URL.
-- id: AGGR-MGMT-033
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Successful device_code poll responses do not leak device codes, tokens, or credential material.
-- id: AGGR-MGMT-034
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET lists the device_code-created Aggregator Instance.
-- id: AGGR-MGMT-035
-  section: aggregator-management-endpoint-delete
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-delete
-  profile: management
-  text: Management DELETE removes the device_code-created Aggregator Instance.
-- id: AGGR-MGMT-036
-  section: aggregator-management-endpoint-get
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-get
-  profile: management
-  text: Management GET no longer lists the device_code-created Aggregator Instance after deletion.
-- id: AGGR-MGMT-037
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code update finish replaces tokens for an existing Aggregator Instance and returns 200 OK.
-- id: AGGR-MGMT-038
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code update responses do not leak token or credential material.
-- id: AGGR-MGMT-039
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code update poll replaces tokens for an existing Aggregator Instance and returns 200 OK.
-- id: AGGR-MGMT-040
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code update responses do not leak device codes, tokens, or credential material.
-- id: AGGR-MGMT-041
-  section: aggregator-management-endpoint-post
-  requirement: SHOULD
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: none-flow update attempts with an aggregator member are rejected with 400 Bad Request.
-- id: AGGR-MGMT-042
-  section: aggregator-management-endpoint-post
-  requirement: SHOULD
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: provision-flow update attempts with an aggregator member are rejected with 400 Bad Request.
-- id: AGGR-MGMT-043
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish with an invalid state is rejected with 400 Bad Request.
-- id: AGGR-MGMT-044
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish missing code is rejected with 400 Bad Request.
-- id: AGGR-MGMT-045
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish with an invalid redirect_uri is rejected with 400 Bad Request.
-- id: AGGR-MGMT-046
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: device_code poll with an invalid or expired state is rejected with 400 Bad Request.
-- id: AGGR-MGMT-047
-  section: aggregator-management-endpoint
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint
-  profile: management
-  text: Requests for an unknown Aggregator Instance return 404 Not Found or 403 Forbidden.
-- id: AGGR-MGMT-048
-  section: aggregator-management-endpoint
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint
-  profile: management
-  text: Requests for an Aggregator Instance owned by another subject return 403 Forbidden.
-- id: AGGR-MGMT-049
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: authorization_code finish with an invalid code is rejected with 400 Bad Request.
-- id: AGGR-MGMT-050
-  section: aggregator-management-endpoint-post
-  requirement: MUST
-  spec: spec.bs#aggregator-management-endpoint-post
-  profile: management
-  text: Management requests with an invalid aggregator member are rejected with 400 Bad Request.
+- id: "AGGR-MGMT-000"
+  title: "The management profile can load the server description and discover an absolute management endpoint."
+  description: "Fetch the Aggregator Server Description, discover the advertised management endpoint, and verify that the endpoint URL is absolute before running management-flow assertions."
+  section: "aggregator-management-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "The management profile can load the server description and discover an absolute management endpoint."
+- id: "AGGR-MGMT-001"
+  title: "The management endpoint responds with 415 Unsupported Media Type for unsupported request formats."
+  description: "Send a management request with an unsupported Content-Type and verify that the endpoint responds with 415 Unsupported Media Type without performing the requested operation."
+  section: "aggregator-management-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "The management endpoint responds with 415 Unsupported Media Type for unsupported request formats."
+- id: "AGGR-MGMT-002"
+  title: "Malformed JSON management POST requests receive 400 Bad Request."
+  description: "Send malformed JSON to the management POST endpoint and verify that the endpoint responds with 400 Bad Request without creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Malformed JSON management POST requests receive 400 Bad Request."
+- id: "AGGR-MGMT-003"
+  title: "Unsupported management_flow values receive 400 Bad Request."
+  description: "Send a management POST request with an undefined management_flow value and verify that the endpoint responds with 400 Bad Request."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Unsupported management_flow values receive 400 Bad Request."
+- id: "AGGR-MGMT-004"
+  title: "Authenticated management GET returns 200 OK and a JSON array."
+  description: "Call the management GET endpoint with valid credentials and verify that it returns 200 OK with a JSON array of Aggregator Instances visible to the caller."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Authenticated management GET returns 200 OK and a JSON array."
+- id: "AGGR-MGMT-005"
+  title: "Configured none-flow lifecycle checks only run when none is advertised."
+  description: "When the implementation claims the relevant management capability, include a test that first confirms the flow is advertised and otherwise records this assertion as not applicable rather than failed."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Configured none-flow lifecycle checks only run when none is advertised."
+- id: "AGGR-MGMT-006"
+  title: "none-flow POST creates an Aggregator Instance and returns an Aggregator Description URL."
+  description: "Submit the specified management flow request to the management endpoint and verify that a successful response creates an Aggregator Instance and returns a resolvable Aggregator Description URL."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "none-flow POST creates an Aggregator Instance and returns an Aggregator Description URL."
+- id: "AGGR-MGMT-007"
+  title: "Successful management lifecycle responses do not leak tokens or credentials."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Successful management lifecycle responses do not leak tokens or credentials."
+- id: "AGGR-MGMT-008"
+  title: "Management GET lists the Aggregator Instance created by the lifecycle check."
+  description: "After creating the Aggregator Instance for this flow, call the management GET endpoint as the owning subject and verify that the created instance is present in the returned JSON array."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET lists the Aggregator Instance created by the lifecycle check."
+- id: "AGGR-MGMT-009"
+  title: "Management DELETE removes the Aggregator Instance created by the lifecycle check."
+  description: "Delete the Aggregator Instance created for this flow through the management endpoint and verify that the delete operation succeeds for the owning subject."
+  section: "aggregator-management-endpoint-delete"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-delete"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management DELETE removes the Aggregator Instance created by the lifecycle check."
+- id: "AGGR-MGMT-010"
+  title: "Management GET no longer lists the Aggregator Instance after deletion."
+  description: "After deleting the Aggregator Instance for this flow, call the management GET endpoint again and verify that the deleted instance is absent from the returned list."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET no longer lists the Aggregator Instance after deletion."
+- id: "AGGR-MGMT-011"
+  title: "Configured provision-flow lifecycle checks only run when provision is advertised."
+  description: "When the implementation claims the relevant management capability, include a test that first confirms the flow is advertised and otherwise records this assertion as not applicable rather than failed."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Configured provision-flow lifecycle checks only run when provision is advertised."
+- id: "AGGR-MGMT-012"
+  title: "provision-flow POST creates an Aggregator Instance and returns an Aggregator Description URL."
+  description: "Submit the specified management flow request to the management endpoint and verify that a successful response creates an Aggregator Instance and returns a resolvable Aggregator Description URL."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "provision-flow POST creates an Aggregator Instance and returns an Aggregator Description URL."
+- id: "AGGR-MGMT-013"
+  title: "provision-flow POST response includes provision-specific subject metadata."
+  description: "Create an implementation-owned conformance test for AGGR-MGMT-013 that exercises the public protocol behavior and verifies that provision-flow POST response includes provision-specific subject metadata."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "provision-flow POST response includes provision-specific subject metadata."
+- id: "AGGR-MGMT-014"
+  title: "Management GET lists the provisioned Aggregator Instance."
+  description: "After creating the Aggregator Instance for this flow, call the management GET endpoint as the owning subject and verify that the created instance is present in the returned JSON array."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET lists the provisioned Aggregator Instance."
+- id: "AGGR-MGMT-015"
+  title: "Management DELETE removes the provisioned Aggregator Instance."
+  description: "Delete the Aggregator Instance created for this flow through the management endpoint and verify that the delete operation succeeds for the owning subject."
+  section: "aggregator-management-endpoint-delete"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-delete"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management DELETE removes the provisioned Aggregator Instance."
+- id: "AGGR-MGMT-016"
+  title: "Management GET no longer lists the provisioned Aggregator Instance after deletion."
+  description: "After deleting the Aggregator Instance for this flow, call the management GET endpoint again and verify that the deleted instance is absent from the returned list."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET no longer lists the provisioned Aggregator Instance after deletion."
+- id: "AGGR-MGMT-017"
+  title: "Configured authorization_code checks only run when authorization_code is advertised."
+  description: "When the implementation claims the relevant management capability, include a test that first confirms the flow is advertised and otherwise records this assertion as not applicable rather than failed."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Configured authorization_code checks only run when authorization_code is advertised."
+- id: "AGGR-MGMT-018"
+  title: "authorization_code start checks require an authorization_server configuration."
+  description: "Configure the inputs required by this management flow and verify that the implementation test cannot claim conformance until those inputs are supplied."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start checks require an authorization_server configuration."
+- id: "AGGR-MGMT-019"
+  title: "authorization_code start request returns the required PKCE bootstrap fields."
+  description: "Start the authorization_code management flow and verify that the response contains the required authorization URL, state, and PKCE bootstrap material defined by the specification."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start request returns the required PKCE bootstrap fields."
+- id: "AGGR-MGMT-020"
+  title: "authorization_code start response does not leak confidential token or PKCE verifier material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start response does not leak confidential token or PKCE verifier material."
+- id: "AGGR-MGMT-021"
+  title: "Configured device_code checks only run when device_code is advertised."
+  description: "When the implementation claims the relevant management capability, include a test that first confirms the flow is advertised and otherwise records this assertion as not applicable rather than failed."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Configured device_code checks only run when device_code is advertised."
+- id: "AGGR-MGMT-022"
+  title: "device_code start checks require an authorization_server configuration."
+  description: "Configure the inputs required by this management flow and verify that the implementation test cannot claim conformance until those inputs are supplied."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code start checks require an authorization_server configuration."
+- id: "AGGR-MGMT-023"
+  title: "device_code start request returns the required device authorization fields."
+  description: "Start the device_code management flow and verify that the response contains the required device authorization fields defined by the specification."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code start request returns the required device authorization fields."
+- id: "AGGR-MGMT-024"
+  title: "device_code start response does not leak confidential device_code or token material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code start response does not leak confidential device_code or token material."
+- id: "AGGR-MGMT-025"
+  title: "device_code poll before user authorization returns 202 Accepted when pending polling is enabled."
+  description: "Poll the device_code management flow before user authorization completes and verify that the endpoint returns 202 Accepted for the pending state."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code poll before user authorization returns 202 Accepted when pending polling is enabled."
+- id: "AGGR-MGMT-026"
+  title: "authorization_code finish checks require code and redirect_uri configuration."
+  description: "Configure the inputs required by this management flow and verify that the implementation test cannot claim conformance until those inputs are supplied."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish checks require code and redirect_uri configuration."
+- id: "AGGR-MGMT-027"
+  title: "authorization_code finish request creates an Aggregator Instance and returns an Aggregator Description URL."
+  description: "Submit the specified management flow request to the management endpoint and verify that a successful response creates an Aggregator Instance and returns a resolvable Aggregator Description URL."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish request creates an Aggregator Instance and returns an Aggregator Description URL."
+- id: "AGGR-MGMT-028"
+  title: "Management GET lists the authorization_code-created Aggregator Instance."
+  description: "After creating the Aggregator Instance for this flow, call the management GET endpoint as the owning subject and verify that the created instance is present in the returned JSON array."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET lists the authorization_code-created Aggregator Instance."
+- id: "AGGR-MGMT-029"
+  title: "Management DELETE removes the authorization_code-created Aggregator Instance."
+  description: "Delete the Aggregator Instance created for this flow through the management endpoint and verify that the delete operation succeeds for the owning subject."
+  section: "aggregator-management-endpoint-delete"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-delete"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management DELETE removes the authorization_code-created Aggregator Instance."
+- id: "AGGR-MGMT-030"
+  title: "Management GET no longer lists the authorization_code-created Aggregator Instance after deletion."
+  description: "After deleting the Aggregator Instance for this flow, call the management GET endpoint again and verify that the deleted instance is absent from the returned list."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET no longer lists the authorization_code-created Aggregator Instance after deletion."
+- id: "AGGR-MGMT-031"
+  title: "authorization_code finish response does not leak token or credential material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish response does not leak token or credential material."
+- id: "AGGR-MGMT-032"
+  title: "Successful device_code poll creates an Aggregator Instance and returns an Aggregator Description URL."
+  description: "Submit the specified management flow request to the management endpoint and verify that a successful response creates an Aggregator Instance and returns a resolvable Aggregator Description URL."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Successful device_code poll creates an Aggregator Instance and returns an Aggregator Description URL."
+- id: "AGGR-MGMT-033"
+  title: "Successful device_code poll responses do not leak device codes, tokens, or credential material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Successful device_code poll responses do not leak device codes, tokens, or credential material."
+- id: "AGGR-MGMT-034"
+  title: "Management GET lists the device_code-created Aggregator Instance."
+  description: "After creating the Aggregator Instance for this flow, call the management GET endpoint as the owning subject and verify that the created instance is present in the returned JSON array."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET lists the device_code-created Aggregator Instance."
+- id: "AGGR-MGMT-035"
+  title: "Management DELETE removes the device_code-created Aggregator Instance."
+  description: "Delete the Aggregator Instance created for this flow through the management endpoint and verify that the delete operation succeeds for the owning subject."
+  section: "aggregator-management-endpoint-delete"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-delete"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management DELETE removes the device_code-created Aggregator Instance."
+- id: "AGGR-MGMT-036"
+  title: "Management GET no longer lists the device_code-created Aggregator Instance after deletion."
+  description: "After deleting the Aggregator Instance for this flow, call the management GET endpoint again and verify that the deleted instance is absent from the returned list."
+  section: "aggregator-management-endpoint-get"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-get"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management GET no longer lists the device_code-created Aggregator Instance after deletion."
+- id: "AGGR-MGMT-037"
+  title: "authorization_code update finish replaces tokens for an existing Aggregator Instance and returns 200 OK."
+  description: "Exercise the management update flow for an existing Aggregator Instance and verify that the endpoint returns 200 OK after replacing the stored authorization material."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code update finish replaces tokens for an existing Aggregator Instance and returns 200 OK."
+- id: "AGGR-MGMT-038"
+  title: "authorization_code update responses do not leak token or credential material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code update responses do not leak token or credential material."
+- id: "AGGR-MGMT-039"
+  title: "device_code update poll replaces tokens for an existing Aggregator Instance and returns 200 OK."
+  description: "Exercise the management update flow for an existing Aggregator Instance and verify that the endpoint returns 200 OK after replacing the stored authorization material."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code update poll replaces tokens for an existing Aggregator Instance and returns 200 OK."
+- id: "AGGR-MGMT-040"
+  title: "device_code update responses do not leak device codes, tokens, or credential material."
+  description: "Exercise the successful management flow and inspect the response body, headers, and recorded evidence to verify that tokens, credentials, PKCE verifiers, device codes, and other confidential material are not exposed to the client."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code update responses do not leak device codes, tokens, or credential material."
+- id: "AGGR-MGMT-041"
+  title: "none-flow update attempts with an aggregator member are rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "SHOULD"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "none-flow update attempts with an aggregator member are rejected with 400 Bad Request."
+- id: "AGGR-MGMT-042"
+  title: "provision-flow update attempts with an aggregator member are rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "SHOULD"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "provision-flow update attempts with an aggregator member are rejected with 400 Bad Request."
+- id: "AGGR-MGMT-043"
+  title: "authorization_code finish with an invalid state is rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish with an invalid state is rejected with 400 Bad Request."
+- id: "AGGR-MGMT-044"
+  title: "authorization_code finish missing code is rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish missing code is rejected with 400 Bad Request."
+- id: "AGGR-MGMT-045"
+  title: "authorization_code finish with an invalid redirect_uri is rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish with an invalid redirect_uri is rejected with 400 Bad Request."
+- id: "AGGR-MGMT-046"
+  title: "device_code poll with an invalid or expired state is rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code poll with an invalid or expired state is rejected with 400 Bad Request."
+- id: "AGGR-MGMT-047"
+  title: "Requests for an unknown Aggregator Instance return 404 Not Found or 403 Forbidden."
+  description: "Request an Aggregator Instance that is unknown to the implementation and verify that the management endpoint returns 404 Not Found or 403 Forbidden without leaking instance data."
+  section: "aggregator-management-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Requests for an unknown Aggregator Instance return 404 Not Found or 403 Forbidden."
+- id: "AGGR-MGMT-048"
+  title: "Requests for an Aggregator Instance owned by another subject return 403 Forbidden."
+  description: "Request an Aggregator Instance owned by another subject and verify that the management endpoint returns 403 Forbidden without leaking protected instance data."
+  section: "aggregator-management-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Requests for an Aggregator Instance owned by another subject return 403 Forbidden."
+- id: "AGGR-MGMT-049"
+  title: "authorization_code finish with an invalid code is rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish with an invalid code is rejected with 400 Bad Request."
+- id: "AGGR-MGMT-050"
+  title: "Management requests with an invalid aggregator member are rejected with 400 Bad Request."
+  description: "Submit the invalid management request described by the assertion and verify that the implementation rejects it with 400 Bad Request instead of creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Management requests with an invalid aggregator member are rejected with 400 Bad Request."

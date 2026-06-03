@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/aggregator-conformance/result-fragment.schema.json",
+  "title": "Aggregator Conformance Result Fragment",
+  "type": "object",
+  "required": ["assertion", "status"],
+  "additionalProperties": true,
+  "properties": {
+    "assertion": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["pass", "fail", "skip", "not-applicable", "error"]
+    },
+    "test": { "type": "string" },
+    "message": { "type": "string" },
+    "source": { "type": "string" }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-004",
+  "status": "pass",
+  "test": "server-description-management-flow-tokens"
+}

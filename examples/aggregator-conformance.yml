@@ -1,7 +1,0 @@
-baseUrl: "http://localhost:3000/"
-profiles:
-  - discovery
-  - rdf
-  - management
-auth:
-  mode: "none"

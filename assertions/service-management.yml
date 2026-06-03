@@ -1,168 +1,406 @@
-- id: AGGR-SVC-001
-  section: service-collection-endpoint
-  requirement: MUST
-  spec: spec.bs#service-collection-endpoint
-  profile: service
-  text: The service collection endpoint is discovered from configuration or Aggregator Description metadata.
-- id: AGGR-SVC-002
-  section: service-discovery
-  requirement: MUST
-  spec: spec.bs#service-discovery
-  profile: service
-  text: Service Collection HEAD returns 200 OK and an ETag.
-- id: AGGR-SVC-003
-  section: service-discovery
-  requirement: MUST
-  spec: spec.bs#service-discovery
-  profile: service
-  text: Service Collection GET returns 200 OK with the same ETag and a response body.
-- id: AGGR-SVC-004
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Service deployment POST returns 201 Created and a Location header.
-- id: AGGR-SVC-005
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Service deployment response body contains a conforming Service Description.
-- id: AGGR-SVC-006
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Service Collection ETag changes after a service is added.
-- id: AGGR-SVC-007
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Created service can be deleted with DELETE.
-- id: AGGR-SVC-008
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Service Collection ETag changes after a service is removed.
-- id: AGGR-SVC-009
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Invalid service deployment requests return 400 Bad Request.
-- id: AGGR-SVC-010
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Duplicate requested service URIs return 409 Conflict when applicable.
-- id: AGGR-SVC-011
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Unsupported service deployment content types return 415 Unsupported Media Type.
-- id: AGGR-SVC-012
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Service Collection advertises supported POST request formats with Accept-Post.
-- id: AGGR-SVC-013
-  section: service-discovery
-  requirement: MUST
-  spec: spec.bs#service-discovery
-  profile: service
-  text: Service Collection GET body conforms to the Service Collection RDF shape.
-- id: AGGR-SVC-014
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Created Service Description endpoint can be retrieved and conforms to the Service Description RDF shape.
-- id: AGGR-SVC-015
-  section: service-output
-  requirement: MUST
-  spec: spec.bs#service-output
-  profile: service
-  text: Service output endpoint links back to the Service Description with aggr:fromService.
-- id: AGGR-SVC-016
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Service Description endpoint advertises supported PATCH formats with Accept-Patch when PATCH checks are enabled.
-- id: AGGR-SVC-017
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: PATCH with an unsupported content type returns 415 Unsupported Media Type.
-- id: AGGR-SVC-018
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Malformed or semantically invalid PATCH requests return 400 Bad Request.
-- id: AGGR-SVC-019
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Valid PATCH requests return 200 OK with a conforming Service Description.
-- id: AGGR-SVC-020
-  section: service-endpoint
-  requirement: SHOULD
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: PATCH requests that modify Aggregator-managed fields return 400 Bad Request.
-- id: AGGR-SVC-021
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Malformed or semantically invalid PUT requests return 400 Bad Request.
-- id: AGGR-SVC-022
-  section: service-endpoint
-  requirement: MUST
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: Valid PUT requests return 200 OK with a conforming Service Description.
-- id: AGGR-SVC-023
-  section: service-endpoint
-  requirement: SHOULD
-  spec: spec.bs#service-endpoint
-  profile: service
-  text: PUT requests that modify Aggregator-managed fields return 400 Bad Request.
-- id: AGGR-SVC-024
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Instance-level Transformation Catalog changes after service creation when catalog checks are enabled.
-- id: AGGR-SVC-025
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Service creation with an Applied Function advertises an Applied Function in the instance-level Transformation Catalog.
-- id: AGGR-SVC-026
-  section: service-deployment
-  requirement: MUST
-  spec: spec.bs#service-deployment
-  profile: service
-  text: Equivalent Applied Functions do not create duplicate catalog entries.
-- id: AGGR-SVC-027
-  section: composite-service-deployment
-  requirement: MUST
-  spec: spec.bs#composite-service-deployment
-  profile: service
-  text: Composite transformations are advertised in the instance-level Transformation Catalog.
-- id: AGGR-SVC-028
-  section: composite-service-deployment
-  requirement: MUST
-  spec: spec.bs#composite-service-deployment
-  profile: service
-  text: Composite service descriptions perform the configured composite transformation.
+- id: "AGGR-SVC-001"
+  title: "The service collection endpoint is discovered from configuration or Aggregator Description metadata."
+  description: "Start from either the deployment descriptor or an Aggregator Description and verify that the implementation exposes an absolute Service Collection URL for the Aggregator Instance under test."
+  section: "service-collection-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-collection-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "The service collection endpoint is discovered from configuration or Aggregator Description metadata."
+- id: "AGGR-SVC-002"
+  title: "Service Collection HEAD returns 200 OK and an ETag."
+  description: "Send HEAD to the Service Collection and verify that the response is 200 OK and includes an ETag representing the current collection state."
+  section: "service-discovery"
+  requirement: "MUST"
+  spec: "spec.bs#service-discovery"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection HEAD returns 200 OK and an ETag."
+- id: "AGGR-SVC-003"
+  title: "Service Collection GET returns 200 OK with the same ETag and a response body."
+  description: "Send GET to the Service Collection and verify that the response is 200 OK, includes a body, and returns the same ETag observed through HEAD when the collection has not changed."
+  section: "service-discovery"
+  requirement: "MUST"
+  spec: "spec.bs#service-discovery"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection GET returns 200 OK with the same ETag and a response body."
+- id: "AGGR-SVC-004"
+  title: "Service deployment POST returns 201 Created and a Location header."
+  description: "POST a valid service request to the Service Collection and verify that the implementation responds with 201 Created and a Location header for the new Service Description."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment POST returns 201 Created and a Location header."
+- id: "AGGR-SVC-005"
+  title: "Service deployment response body contains a conforming Service Description."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the service-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create", "service.description"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "rdf-shape"
+  shape: "service-description"
+  examples: []
+  text: "Service deployment response body contains a conforming Service Description."
+- id: "AGGR-SVC-006"
+  title: "Service Collection ETag changes after a service is added."
+  description: "Record the Service Collection ETag, create a service, then verify that the collection ETag changes to reflect the added service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection ETag changes after a service is added."
+- id: "AGGR-SVC-007"
+  title: "Created service can be deleted with DELETE."
+  description: "Create or identify an Aggregator Service, send DELETE to its Service Description endpoint, and verify that the implementation accepts deletion for an authorized caller."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.delete"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Created service can be deleted with DELETE."
+- id: "AGGR-SVC-008"
+  title: "Service Collection ETag changes after a service is removed."
+  description: "Record the Service Collection ETag, delete a service, then verify that the collection ETag changes to reflect the removed service."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.delete"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection ETag changes after a service is removed."
+- id: "AGGR-SVC-009"
+  title: "Invalid service deployment requests return 400 Bad Request."
+  description: "POST a syntactically valid but semantically invalid service request and verify that the implementation responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Invalid service deployment requests return 400 Bad Request."
+- id: "AGGR-SVC-010"
+  title: "Duplicate requested service URIs return 409 Conflict when applicable."
+  description: "POST a service request that reuses an already allocated requested service URI and verify that the implementation reports 409 Conflict when duplicate URI detection applies."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Duplicate requested service URIs return 409 Conflict when applicable."
+- id: "AGGR-SVC-011"
+  title: "Unsupported service deployment content types return 415 Unsupported Media Type."
+  description: "POST a service request using an unsupported Content-Type and verify that the Service Collection responds with 415 Unsupported Media Type."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Unsupported service deployment content types return 415 Unsupported Media Type."
+- id: "AGGR-SVC-012"
+  title: "Service Collection advertises supported POST request formats with Accept-Post."
+  description: "Inspect the Service Collection response headers and verify that Accept-Post advertises the content types accepted for service deployment."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection advertises supported POST request formats with Accept-Post."
+- id: "AGGR-SVC-013"
+  title: "Service Collection GET body conforms to the Service Collection RDF shape."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the service-collection SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "service-discovery"
+  requirement: "MUST"
+  spec: "spec.bs#service-discovery"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "rdf-shape"
+  shape: "service-collection"
+  examples: []
+  text: "Service Collection GET body conforms to the Service Collection RDF shape."
+- id: "AGGR-SVC-014"
+  title: "Created Service Description endpoint can be retrieved and conforms to the Service Description RDF shape."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the service-description SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.description"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "rdf-shape"
+  shape: "service-description"
+  examples: []
+  text: "Created Service Description endpoint can be retrieved and conforms to the Service Description RDF shape."
+- id: "AGGR-SVC-015"
+  title: "Service output endpoint links back to the Service Description with aggr:fromService."
+  description: "Fetch or inspect the service output endpoint and verify that it links back to the Service Description using rel=aggr:fromService."
+  section: "service-output"
+  requirement: "MUST"
+  spec: "spec.bs#service-output"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service output endpoint links back to the Service Description with aggr:fromService."
+- id: "AGGR-SVC-016"
+  title: "Service Description endpoint advertises supported PATCH formats with Accept-Patch when PATCH checks are enabled."
+  description: "For implementations that support service PATCH, inspect the Service Description endpoint and verify that Accept-Patch advertises supported patch document formats."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.patch"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Description endpoint advertises supported PATCH formats with Accept-Patch when PATCH checks are enabled."
+- id: "AGGR-SVC-017"
+  title: "PATCH with an unsupported content type returns 415 Unsupported Media Type."
+  description: "Send PATCH to a Service Description endpoint with an unsupported Content-Type and verify that the implementation returns 415 Unsupported Media Type."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.patch"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "PATCH with an unsupported content type returns 415 Unsupported Media Type."
+- id: "AGGR-SVC-018"
+  title: "Malformed or semantically invalid PATCH requests return 400 Bad Request."
+  description: "Send malformed or semantically invalid PATCH content to a Service Description endpoint and verify that the implementation returns 400 Bad Request without applying the patch."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.patch"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Malformed or semantically invalid PATCH requests return 400 Bad Request."
+- id: "AGGR-SVC-019"
+  title: "Valid PATCH requests return 200 OK with a conforming Service Description."
+  description: "Send a valid PATCH request to a Service Description endpoint and verify that the implementation returns 200 OK with an updated Service Description that still conforms to the required RDF shape."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.patch"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Valid PATCH requests return 200 OK with a conforming Service Description."
+- id: "AGGR-SVC-020"
+  title: "PATCH requests that modify Aggregator-managed fields return 400 Bad Request."
+  description: "Attempt to PATCH Aggregator-managed Service Description fields and verify that the implementation rejects the request with 400 Bad Request."
+  section: "service-endpoint"
+  requirement: "SHOULD"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.patch"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "PATCH requests that modify Aggregator-managed fields return 400 Bad Request."
+- id: "AGGR-SVC-021"
+  title: "Malformed or semantically invalid PUT requests return 400 Bad Request."
+  description: "Send malformed or semantically invalid PUT replacement content to a Service Description endpoint and verify that the implementation returns 400 Bad Request without replacing the service."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.put"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Malformed or semantically invalid PUT requests return 400 Bad Request."
+- id: "AGGR-SVC-022"
+  title: "Valid PUT requests return 200 OK with a conforming Service Description."
+  description: "Send a valid PUT replacement to a Service Description endpoint and verify that the implementation returns 200 OK with a conforming replacement Service Description."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.put"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Valid PUT requests return 200 OK with a conforming Service Description."
+- id: "AGGR-SVC-023"
+  title: "PUT requests that modify Aggregator-managed fields return 400 Bad Request."
+  description: "Attempt to replace Aggregator-managed Service Description fields through PUT and verify that the implementation rejects the request with 400 Bad Request."
+  section: "service-endpoint"
+  requirement: "SHOULD"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.put"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "PUT requests that modify Aggregator-managed fields return 400 Bad Request."
+- id: "AGGR-SVC-024"
+  title: "Instance-level Transformation Catalog changes after service creation when catalog checks are enabled."
+  description: "Record the instance-level Transformation Catalog, create a service, and verify that the catalog changes when catalog update checks are applicable."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Instance-level Transformation Catalog changes after service creation when catalog checks are enabled."
+- id: "AGGR-SVC-025"
+  title: "Service creation with an Applied Function advertises an Applied Function in the instance-level Transformation Catalog."
+  description: "Create a service request that uses an Applied Function and verify that the instance-level Transformation Catalog advertises the expected Applied Function metadata."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service creation with an Applied Function advertises an Applied Function in the instance-level Transformation Catalog."
+- id: "AGGR-SVC-026"
+  title: "Equivalent Applied Functions do not create duplicate catalog entries."
+  description: "Create a service request that uses an Applied Function and verify that the instance-level Transformation Catalog advertises the expected Applied Function metadata."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Equivalent Applied Functions do not create duplicate catalog entries."
+- id: "AGGR-SVC-027"
+  title: "Composite transformations are advertised in the instance-level Transformation Catalog."
+  description: "Create or inspect a composite transformation service and verify that the instance-level Transformation Catalog advertises the composed transformation."
+  section: "composite-service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#composite-service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Composite transformations are advertised in the instance-level Transformation Catalog."
+- id: "AGGR-SVC-028"
+  title: "Composite service descriptions perform the configured composite transformation."
+  description: "Create or inspect a composite service and verify that its Service Description performs the configured composite transformation."
+  section: "composite-service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#composite-service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Composite service descriptions perform the configured composite transformation."
+- id: "AGGR-SVC-029"
+  title: "Service Collection references a newly created Service Description endpoint with aggr:hasService."
+  description: "Create a service, fetch the Service Collection, and verify that the collection references the new Service Description with aggr:hasService."
+  section: "service-discovery"
+  requirement: "MUST"
+  spec: "spec.bs#service-discovery"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection references a newly created Service Description endpoint with aggr:hasService."
+- id: "AGGR-SVC-030"
+  title: "Service Collection stops referencing a deleted Service Description endpoint."
+  description: "Delete a service, fetch the Service Collection, and verify that the deleted Service Description is no longer referenced with aggr:hasService."
+  section: "service-endpoint"
+  requirement: "MUST"
+  spec: "spec.bs#service-endpoint"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service Collection stops referencing a deleted Service Description endpoint."
+- id: "AGGR-SVC-031"
+  title: "Service output endpoint can be fetched when output exercise checks are enabled."
+  description: "Fetch the service output endpoint for a created service and verify that the endpoint is reachable when output exercise checks are enabled."
+  section: "service-output"
+  requirement: "MUST"
+  spec: "spec.bs#service-output"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service output endpoint can be fetched when output exercise checks are enabled."

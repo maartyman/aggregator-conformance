@@ -1,7 +1,21 @@
 import { readdir, readFile } from "node:fs/promises";
 
 const DEFAULT_ASSERTIONS_DIR = new URL("../../assertions/", import.meta.url);
-const REQUIRED_FIELDS = ["id", "section", "requirement", "spec", "profile", "text"];
+const REQUIRED_FIELDS = [
+  "id",
+  "title",
+  "description",
+  "section",
+  "requirement",
+  "spec",
+  "profile",
+  "level",
+  "requiresCapabilities",
+  "requiresInputs",
+  "testKind",
+  "examples",
+  "text",
+];
 const ASSERTION_ID_PATTERN = /^AGGR-[A-Z]+-\d{3}$/;
 
 export async function loadAssertionRegistry(assertionsDir = DEFAULT_ASSERTIONS_DIR) {
@@ -48,7 +62,7 @@ export function assertKnownAssertionIds(results, registry) {
   )].sort();
 
   if (unknown.length > 0) {
-    throw new Error(`Unknown assertion ID${unknown.length === 1 ? "" : "s"} emitted by profile code: ${unknown.join(", ")}`);
+    throw new Error(`Unknown assertion ID${unknown.length === 1 ? "" : "s"} emitted by conformance code: ${unknown.join(", ")}`);
   }
 }
 
@@ -97,12 +111,20 @@ export function extractAssertionIds(text) {
 
 function validateAssertion(assertion) {
   for (const field of REQUIRED_FIELDS) {
-    if (!assertion[field]) {
+    if (assertion[field] === undefined || assertion[field] === "") {
       throw new Error(`Assertion ${assertion.id ?? "(unknown)"} is missing required field: ${field}`);
     }
   }
   if (!ASSERTION_ID_PATTERN.test(assertion.id)) {
     throw new Error(`Invalid assertion ID: ${assertion.id}`);
+  }
+  for (const field of ["requiresCapabilities", "requiresInputs", "examples"]) {
+    if (!Array.isArray(assertion[field]) || assertion[field].some((value) => typeof value !== "string")) {
+      throw new Error(`Assertion ${assertion.id} field ${field} must be an array of strings.`);
+    }
+  }
+  if (assertion.shape !== undefined && typeof assertion.shape !== "string") {
+    throw new Error(`Assertion ${assertion.id} field shape must be a string.`);
   }
 }
 
@@ -132,7 +154,43 @@ function parseYamlScalar(value) {
   if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
     return value.slice(1, -1);
   }
+  if (value.startsWith("[") && value.endsWith("]")) {
+    const inner = value.slice(1, -1).trim();
+    if (!inner) return [];
+    return splitInlineArray(inner).map(parseYamlScalar);
+  }
+  if (value === "true") return true;
+  if (value === "false") return false;
   return value;
+}
+
+function splitInlineArray(value) {
+  const items = [];
+  let quoted = false;
+  let quote = "";
+  let current = "";
+
+  for (let index = 0; index < value.length; index += 1) {
+    const char = value[index];
+    if ((char === '"' || char === "'") && (index === 0 || value[index - 1] !== "\\")) {
+      if (!quoted) {
+        quoted = true;
+        quote = char;
+      } else if (quote === char) {
+        quoted = false;
+        quote = "";
+      }
+    }
+    if (!quoted && char === ",") {
+      items.push(current.trim());
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+
+  if (current.trim()) items.push(current.trim());
+  return items;
 }
 
 function stripComment(line) {

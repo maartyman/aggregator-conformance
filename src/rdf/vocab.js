@@ -3,19 +3,19 @@ export const RDF = {
 };
 
 export const AGGR = {
-  namespace: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#",
-  Aggregator: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#Aggregator",
-  AggregatorServer: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#AggregatorServer",
-  TransformationCatalog: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#TransformationCatalog",
-  ServiceCollection: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#ServiceCollection",
-  Service: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#Service",
-  ProvenanceLog: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#ProvenanceLog",
-  hasTransformation: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#hasTransformation",
-  hasService: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#hasService",
-  hasActivity: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#hasActivity",
-  performs: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#performs",
-  forOutput: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#forOutput",
-  provenanceLog: "https://spec.knows.idlab.ugent.be/aggregator-protocol/latest/#provenanceLog",
+  namespace: "https://w3id.org/aggregator#",
+  Aggregator: "https://w3id.org/aggregator#Aggregator",
+  AggregatorServer: "https://w3id.org/aggregator#AggregatorServer",
+  TransformationCatalog: "https://w3id.org/aggregator#TransformationCatalog",
+  ServiceCollection: "https://w3id.org/aggregator#ServiceCollection",
+  Service: "https://w3id.org/aggregator#Service",
+  ProvenanceLog: "https://w3id.org/aggregator#ProvenanceLog",
+  hasTransformation: "https://w3id.org/aggregator#hasTransformation",
+  hasService: "https://w3id.org/aggregator#hasService",
+  hasActivity: "https://w3id.org/aggregator#hasActivity",
+  performs: "https://w3id.org/aggregator#performs",
+  forOutput: "https://w3id.org/aggregator#forOutput",
+  provenanceLog: "https://w3id.org/aggregator#provenanceLog",
 };
 
 export const DCAT = {

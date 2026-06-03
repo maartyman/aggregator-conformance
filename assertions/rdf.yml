@@ -1,18 +1,40 @@
-- id: AGGR-RDF-001
-  section: server-level-transformation-catalog
-  requirement: MUST
-  spec: spec.bs#server-level-transformation-catalog
-  profile: rdf
-  text: The advertised server-level Transformation Catalog is retrievable.
-- id: AGGR-RDF-002
-  section: server-level-transformation-catalog
-  requirement: MUST
-  spec: spec.bs#server-level-transformation-catalog
-  profile: rdf
-  text: The advertised server-level Transformation Catalog is parseable as RDF.
-- id: AGGR-RDF-003
-  section: server-level-transformation-catalog
-  requirement: MUST
-  spec: spec.bs#server-level-transformation-catalog
-  profile: rdf
-  text: The advertised server-level Transformation Catalog satisfies the built-in transformation-catalog checks.
+- id: "AGGR-RDF-001"
+  title: "The advertised server-level Transformation Catalog is retrievable."
+  description: "Resolve the server-level Transformation Catalog URL from Aggregator metadata and verify that the catalog resource is retrievable."
+  section: "server-level-transformation-catalog"
+  requirement: "MUST"
+  spec: "spec.bs#server-level-transformation-catalog"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "The advertised server-level Transformation Catalog is retrievable."
+- id: "AGGR-RDF-002"
+  title: "The advertised server-level Transformation Catalog is parseable as RDF."
+  description: "Fetch the server-level Transformation Catalog and verify that the response can be parsed as RDF using a supported serialization."
+  section: "server-level-transformation-catalog"
+  requirement: "MUST"
+  spec: "spec.bs#server-level-transformation-catalog"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "The advertised server-level Transformation Catalog is parseable as RDF."
+- id: "AGGR-RDF-003"
+  title: "The advertised server-level Transformation Catalog satisfies the built-in transformation-catalog checks."
+  description: "Obtain the protocol document covered by this assertion, parse it using a supported serialization, and validate it against the transformation-catalog SHACL shape. The implementation evidence should fail if parsing fails, required data is missing, or any SHACL violation is reported."
+  section: "server-level-transformation-catalog"
+  requirement: "MUST"
+  spec: "spec.bs#server-level-transformation-catalog"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "The advertised server-level Transformation Catalog satisfies the built-in transformation-catalog checks."
