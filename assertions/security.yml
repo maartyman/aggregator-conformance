@@ -323,3 +323,29 @@
   testKind: "security-flow"
   examples: []
   text: "management_access_token values cannot create unrelated resource registration entries."
+- id: "AGGR-SEC-026"
+  title: "Created service endpoints are registered as UMA resources with read and delete scopes."
+  description: "After deploying a service through the Service Collection, inspect the resulting UMA protection behavior or resource registration metadata and verify that the Service Description endpoint is registered as a UMA resource advertising at least read and delete scopes."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma", "service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Created service endpoints are registered as UMA resources with read and delete scopes."
+- id: "AGGR-SEC-027"
+  title: "Created service output endpoints are registered as UMA resources with read scope."
+  description: "After deploying a service through the Service Collection, inspect each service output endpoint exposed by the resulting Service Description and verify that each output endpoint is registered as a UMA resource advertising at least the read scope."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.uma", "service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "security-flow"
+  examples: []
+  text: "Created service output endpoints are registered as UMA resources with read scope."

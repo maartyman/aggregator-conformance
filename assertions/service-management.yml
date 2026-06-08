@@ -404,3 +404,146 @@
   testKind: "behavioral"
   examples: []
   text: "Service output endpoint can be fetched when output exercise checks are enabled."
+- id: "AGGR-SVC-032"
+  title: "Service deployment requests are parsed as RDF documents."
+  description: "POST a service deployment request with an advertised RDF content type and verify that the Service Collection parses the RDF graph and processes the described service; POST a non-parseable body with the same RDF content type and verify that the endpoint responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment requests are parsed as RDF documents."
+- id: "AGGR-SVC-033"
+  title: "Service deployment requests describe exactly one requested aggr:Service."
+  description: "POST service deployment requests that describe zero aggr:Service resources and multiple aggr:Service resources, and verify that each request is rejected with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment requests describe exactly one requested aggr:Service."
+- id: "AGGR-SVC-034"
+  title: "Service deployment requests identify a new service using a URI or blank node."
+  description: "POST a valid service deployment request using a blank node service subject and a valid request using a URI service subject, and verify that each can be accepted as a new service identifier; POST a request whose service URI is syntactically invalid or not permitted by policy and verify that it is rejected with 400 Bad Request."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment requests identify a new service using a URI or blank node."
+- id: "AGGR-SVC-035"
+  title: "Service deployment requests declare the requested transformation with aggr:performs."
+  description: "POST a service deployment request that omits aggr:performs from the requested aggr:Service and verify that the Service Collection responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment requests declare the requested transformation with aggr:performs."
+- id: "AGGR-SVC-036"
+  title: "Service deployment aggr:performs references an advertised transformation."
+  description: "POST a service deployment request whose aggr:performs value references no transformation from the server-level or instance-level Transformation Catalog and verify that the Service Collection responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl", "transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment aggr:performs references an advertised transformation."
+- id: "AGGR-SVC-037"
+  title: "Service deployment Applied Functions apply the same transformation as aggr:performs."
+  description: "POST a service deployment request with aggr:performs referencing one transformation and aggr:applies referencing an fno:AppliedFunction whose fnoc:applies value references a different transformation, and verify that the Service Collection responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl", "transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment Applied Functions apply the same transformation as aggr:performs."
+- id: "AGGR-SVC-038"
+  title: "Service deployment requests include aggr:applies when required parameters exist."
+  description: "Identify an advertised transformation with one or more required parameters, POST a service deployment request for that transformation without aggr:applies, and verify that the Service Collection responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl", "transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment requests include aggr:applies when required parameters exist."
+- id: "AGGR-SVC-039"
+  title: "Service deployment Applied Functions bind every required parameter."
+  description: "Identify an advertised transformation with required parameters, POST a service deployment request whose aggr:applies Applied Function omits at least one required parameter binding, and verify that the Service Collection responds with 400 Bad Request without creating a service."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl", "transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment Applied Functions bind every required parameter."
+- id: "AGGR-SVC-040"
+  title: "Service deployment creates or reuses an equivalent Applied Function catalog entry."
+  description: "Create a service with aggr:applies and verify that an equivalent fno:AppliedFunction is present in the instance-level Transformation Catalog using aggr:hasAppliedFunction. Repeat the request with the same fnoc:applies transformation and the same parameter/value bindings in a different order and verify that no duplicate equivalent Applied Function catalog entry is created."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl", "transformationCatalogRdf"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment creates or reuses an equivalent Applied Function catalog entry."
+- id: "AGGR-SVC-041"
+  title: "Service deployment exposes the created Service Description endpoint."
+  description: "After a successful service deployment, dereference the Location header URL and verify that it exposes the Service Description endpoint for the created service and that the description models the service according to the service data model."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create", "service.description"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Service deployment exposes the created Service Description endpoint."
+- id: "AGGR-SVC-042"
+  title: "Valid service deployment failures return 500 Internal Server Error."
+  description: "When the test deployment can induce an internal deployment failure after request validation succeeds, POST a valid service deployment request and verify that the Service Collection responds with 500 Internal Server Error rather than 400 Bad Request or a partial success response."
+  section: "service-deployment"
+  requirement: "MUST"
+  spec: "spec.bs#service-deployment"
+  profile: "service"
+  level: "service"
+  requiresCapabilities: ["service.create"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "behavioral"
+  examples: []
+  text: "Valid service deployment failures return 500 Internal Server Error."
