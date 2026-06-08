@@ -31,6 +31,16 @@
       "assertion": "AGGR-SERVER-006",
       "status": "pass",
       "test": "server-description-version-semver"
+    },
+    {
+      "assertion": "AGGR-SERVER-007",
+      "status": "pass",
+      "test": "client-id-document-dereferenceable"
+    },
+    {
+      "assertion": "AGGR-SERVER-008",
+      "status": "pass",
+      "test": "client-id-document-oauth-metadata"
     }
   ]
 }

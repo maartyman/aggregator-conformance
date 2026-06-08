@@ -11,7 +11,10 @@ This repository defines what an Aggregator implementation needs to prove. It doe
 - `shapes/*.shacl.ttl`: reusable SHACL shapes for RDF/protocol artifacts.
 - `shapes/manifest.yml`: shape metadata that links shapes to assertions and spec sections.
 - `schemas/*.schema.json`: contracts for deployment descriptors, coverage manifests, result manifests/fragments, assertions, capabilities, and shape metadata.
-- `examples/implementer/`: complete passing and failing implementation evidence examples.
+- `examples/implementer/`: implementer-facing sample evidence, including a complete passing minimal-core example and an intentional failing example used to demonstrate coverage and result reporting.
+- `fixtures/`: RDF sample documents used by the built-in SHACL validation checks and shape fixture tests.
+- `scripts/`: repository maintenance scripts used by npm commands such as `lint`, `format:check`, and `ci`.
+- `src/`: the executable CLI and supporting library code for loading the catalog, selecting assertions, validating RDF shapes, checking coverage, merging results, and rendering reports.
 - CLI accounting tools: `plan`, `coverage`, `check`, and `shapes`.
 
 ## Primary Workflow

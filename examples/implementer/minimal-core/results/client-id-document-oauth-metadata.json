@@ -1,0 +1,5 @@
+{
+  "assertion": "AGGR-SERVER-008",
+  "status": "pass",
+  "test": "client-id-document-oauth-metadata"
+}

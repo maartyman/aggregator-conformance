@@ -13,6 +13,8 @@ const CORE_SERVER_ASSERTIONS = [
   "AGGR-SERVER-004",
   "AGGR-SERVER-005",
   "AGGR-SERVER-006",
+  "AGGR-SERVER-007",
+  "AGGR-SERVER-008",
 ];
 
 test("buildConformancePlan selects assertions from deployment capabilities", async () => {
@@ -46,7 +48,7 @@ test("verifyCoverage reports missing applicable assertion coverage", async () =>
 
   const check = await verifyCoverage({ deploymentPath, coveragePath });
 
-  assert.equal(check.issues.filter((issue) => issue.type === "missing-coverage").length, 5);
+  assert.equal(check.issues.filter((issue) => issue.type === "missing-coverage").length, 7);
 });
 
 test("verifyConformance passes complete coverage and passing results", async () => {
@@ -133,7 +135,7 @@ test("minimal-core implementer example is complete and passing", async () => {
   });
 
   assert.deepEqual(check.issues, []);
-  assert.equal(check.plan.applicable.length, 6);
+  assert.equal(check.plan.applicable.length, 8);
 });
 
 test("minimal-core implementer result fragments merge into complete passing evidence", async () => {
@@ -144,6 +146,8 @@ test("minimal-core implementer result fragments merge into complete passing evid
     "examples/implementer/minimal-core/results/server-description-flows.json",
     "examples/implementer/minimal-core/results/server-description-formats.json",
     "examples/implementer/minimal-core/results/server-description-version.json",
+    "examples/implementer/minimal-core/results/client-id-document-dereferenceable.json",
+    "examples/implementer/minimal-core/results/client-id-document-oauth-metadata.json",
   ];
   const merged = await loadResultEvidence(resultsPaths);
   const check = await verifyConformance({
@@ -152,7 +156,7 @@ test("minimal-core implementer result fragments merge into complete passing evid
     resultsPaths,
   });
 
-  assert.equal(merged.results.length, 6);
+  assert.equal(merged.results.length, 8);
   assert.deepEqual(check.issues, []);
 });
 

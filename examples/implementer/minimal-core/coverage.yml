@@ -18,3 +18,9 @@ covers:
   AGGR-SERVER-006:
     tests: [server-description-version-semver]
     file: tests/conformance/server-description.test.js
+  AGGR-SERVER-007:
+    tests: [client-id-document-dereferenceable]
+    file: tests/conformance/client-id-document.test.js
+  AGGR-SERVER-008:
+    tests: [client-id-document-oauth-metadata]
+    file: tests/conformance/client-id-document.test.js

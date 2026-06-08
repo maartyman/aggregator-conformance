@@ -38,3 +38,129 @@
   shape: "transformation-catalog"
   examples: []
   text: "The advertised server-level Transformation Catalog satisfies the built-in transformation-catalog checks."
+- id: "AGGR-RDF-004"
+  title: "Transformation fno:expects lists only fno:Parameter resources."
+  description: "Inspect each fno:Function advertised with aggr:hasTransformation. If the function has fno:expects, verify that each fno:expects value is an RDF list and that every member of the list is described as an fno:Parameter. Functions with no fno:expects are valid because transformations may have zero parameters."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation fno:expects lists only fno:Parameter resources."
+- id: "AGGR-RDF-005"
+  title: "Transformation fno:returns lists only fno:Output resources."
+  description: "Inspect each fno:Function advertised with aggr:hasTransformation. If the function has fno:returns, verify that each fno:returns value is an RDF list and that every member of the list is described as an fno:Output. Functions with no fno:returns are valid because transformations may have zero outputs."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation fno:returns lists only fno:Output resources."
+- id: "AGGR-RDF-006"
+  title: "Transformation parameters define a binding predicate."
+  description: "Inspect each fno:Parameter listed by fno:expects on an advertised fno:Function and verify that the parameter has an IRI-valued fno:predicate used to bind the parameter value in an fno:AppliedFunction or fno:Execution."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation parameters define a binding predicate."
+- id: "AGGR-RDF-007"
+  title: "Transformation outputs define a binding predicate."
+  description: "Inspect each fno:Output listed by fno:returns on an advertised fno:Function and verify that the output has an IRI-valued fno:predicate used to bind the output value in an fno:AppliedFunction or fno:Execution."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation outputs define a binding predicate."
+- id: "AGGR-RDF-008"
+  title: "Transformation outputs are typed as dcat:Dataset."
+  description: "Inspect each fno:Output listed by fno:returns on an advertised fno:Function and verify that the output declares fno:type dcat:Dataset."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation outputs are typed as dcat:Dataset."
+- id: "AGGR-RDF-009"
+  title: "Transformation binding predicates do not use forbidden FnO predicates."
+  description: "Inspect every fno:predicate on fno:Parameter and fno:Output resources listed by advertised fno:Functions and verify that the value is not rdf:type and not fno:executes."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation binding predicates do not use forbidden FnO predicates."
+- id: "AGGR-RDF-010"
+  title: "Transformation parameter required flags are boolean when present."
+  description: "Inspect each fno:Parameter listed by fno:expects on an advertised fno:Function. If fno:required is present, verify that each value is a boolean literal; if fno:required is absent, treat the parameter as optional."
+  section: "data-model-transformation"
+  requirement: "MUST"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation parameter required flags are boolean when present."
+- id: "AGGR-RDF-011"
+  title: "Transformation descriptions are human-readable when present."
+  description: "Inspect each fno:Function advertised with aggr:hasTransformation. If dct:description is present, verify that it is a literal suitable for a human-readable description; report a warning or advisory result when dct:description is absent because the specification marks it as SHOULD."
+  section: "data-model-transformation"
+  requirement: "SHOULD"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation descriptions are human-readable when present."
+- id: "AGGR-RDF-012"
+  title: "Transformation parameter types are provided when available."
+  description: "Inspect each fno:Parameter listed by fno:expects on an advertised fno:Function. If fno:type is present, verify that each value is an IRI; report a warning or advisory result when fno:type is absent because the specification marks parameter typing as SHOULD."
+  section: "data-model-transformation"
+  requirement: "SHOULD"
+  spec: "spec.bs#data-model-transformation"
+  profile: "rdf"
+  level: "rdf"
+  requiresCapabilities: ["rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "rdf-shape"
+  shape: "transformation-catalog"
+  examples: []
+  text: "Transformation parameter types are provided when available."

@@ -661,3 +661,55 @@
   testKind: "http-behavior"
   examples: []
   text: "Management requests with an invalid aggregator member are rejected with 400 Bad Request."
+- id: "AGGR-MGMT-051"
+  title: "authorization_code start response includes aggregator_client_id."
+  description: "For implementations that support the authorization_code management flow, submit a valid authorization_code start request and verify that the 201 Created JSON response includes aggregator_client_id as an absolute URL identifying the Aggregator Client ID Document."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start response includes aggregator_client_id."
+- id: "AGGR-MGMT-052"
+  title: "authorization_code finish validates redirect_uri through the application Client ID Document when the Aggregator Client ID Document has no redirect_uris."
+  description: "For implementations that support the authorization_code management flow, configure or observe an Aggregator Client ID Document without redirect_uris, start the flow with an IDP_client_token whose aud claim identifies a dereferenceable application Client ID Document, and verify that finish accepts a redirect_uri listed in that application document and rejects a redirect_uri that is not listed."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish validates redirect_uri through the application Client ID Document when the Aggregator Client ID Document has no redirect_uris."
+- id: "AGGR-MGMT-053"
+  title: "authorization_code fallback uses the IDP_client_token aud claim as the application Client ID Document URL."
+  description: "For implementations that support the authorization_code management flow and use redirect_uri fallback validation, start the flow with an IDP_client_token whose aud claim is a dereferenceable application Client ID Document URL, then verify that the Aggregator Server dereferences that URL and uses its redirect_uris when validating the finish request."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code fallback uses the IDP_client_token aud claim as the application Client ID Document URL."
+- id: "AGGR-MGMT-054"
+  title: "authorization_code start rejects missing or non-dereferenceable application client identifiers with 400 Bad Request."
+  description: "For implementations that support the authorization_code management flow, submit authorization_code start requests with an IDP_client_token whose aud claim is missing or does not contain a dereferenceable application Client ID Document URL, and verify that the Aggregator Server management endpoint responds with 400 Bad Request."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start rejects missing or non-dereferenceable application client identifiers with 400 Bad Request."
