@@ -17,6 +17,7 @@ export async function buildConformancePlan(deploymentPath) {
     deployment,
     capabilityErrors,
     capabilityWarnings: resolved.warnings,
+    missingCapabilities: resolved.missing,
     capabilities: resolved.capabilities,
     catalog,
     selected,
@@ -36,6 +37,14 @@ export async function verifyCoverage({ deploymentPath, coveragePath }) {
 
   for (const error of plan.capabilityErrors) {
     issues.push({ type: "invalid-capability-manifest", message: error });
+  }
+
+  for (const name of plan.missingCapabilities) {
+    issues.push({
+      type: "missing-capability-declaration",
+      capability: name,
+      message: `Deployment descriptor must explicitly declare capabilities.${name} as true or false.`,
+    });
   }
 
   for (const id of applicableIds) {

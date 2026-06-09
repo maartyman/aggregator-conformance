@@ -66,7 +66,7 @@ Use capability names from `capabilities/manifest.yml`.
 - Service deletion assertions require `service.delete`.
 - Shape-backed service description assertions usually require `service.description`.
 - Provenance assertions require `provenance.log`.
-- Security assertions require `security.uma` unless a narrower capability is added later.
+- Security assertions require the narrowest relevant security capability, such as `security.uma` for UMA/OIDC behavior or `security.cors` for browser CORS behavior.
 
 If a new assertion needs a new capability, add it to `capabilities/manifest.yml` in the same change.
 

@@ -17,7 +17,7 @@ shapes:
   service-collection:
     path: service-collection.shacl.ttl
     spec: spec.bs#service-discovery
-    assertions: [AGGR-SVC-013]
+    assertions: [AGGR-SVC-013, AGGR-SVC-029]
     contentTypes: [application/ld+json, text/turtle, application/n-triples]
   service-description:
     path: service-description.shacl.ttl

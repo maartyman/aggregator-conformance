@@ -85,6 +85,110 @@ test("validateFile validates service collection and service description fixtures
   assert.equal(service.conforms, true);
 });
 
+test("service collection requires aggr:hasService values to be IRIs when present", async () => {
+  const empty = await parseRdf(`
+    @prefix : <https://example.org/services/> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
+
+    :collection a aggr:ServiceCollection .
+  `, {
+    contentType: "text/turtle",
+    baseUrl: "https://example.org/services/",
+  });
+  const valid = await parseRdf(`
+    @prefix : <https://example.org/services/> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
+
+    :collection
+      a aggr:ServiceCollection ;
+      aggr:hasService <https://example.org/services/service-1> .
+  `, {
+    contentType: "text/turtle",
+    baseUrl: "https://example.org/services/",
+  });
+  const invalid = await parseRdf(`
+    @prefix : <https://example.org/services/> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
+
+    :collection
+      a aggr:ServiceCollection ;
+      aggr:hasService "https://example.org/services/service-1" .
+  `, {
+    contentType: "text/turtle",
+    baseUrl: "https://example.org/services/",
+  });
+
+  assert.equal((await validateGraph("service-collection", empty)).conforms, true);
+  assert.equal((await validateGraph("service-collection", valid)).conforms, true);
+
+  const invalidResult = await validateGraph("service-collection", invalid);
+  assert.equal(invalidResult.conforms, false);
+  assert.equal(invalidResult.violationDetails.some((violation) => (
+    violation.path === AGGR.hasService
+      && violation.sourceConstraintComponent?.endsWith("NodeKindConstraintComponent")
+  )), true);
+});
+
+test("service description requires aggr:performs to reference an IRI", async () => {
+  const valid = await parseRdf(`
+    @prefix : <https://example.org/services/> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
+    @prefix dcat: <http://www.w3.org/ns/dcat#> .
+    @prefix prov: <http://www.w3.org/ns/prov#> .
+
+    :service
+      a aggr:Service, dcat:DataService, prov:SoftwareAgent ;
+      aggr:performs <https://example.org/transformation> ;
+      dcat:servesDataset :dataset .
+
+    :dataset
+      a dcat:Dataset ;
+      aggr:forOutput :output ;
+      dcat:distribution :distribution .
+
+    :distribution
+      a dcat:Distribution ;
+      dcat:accessURL <https://example.org/output> ;
+      dcat:accessService :service .
+  `, {
+    contentType: "text/turtle",
+    baseUrl: "https://example.org/services/",
+  });
+  const invalid = await parseRdf(`
+    @prefix : <https://example.org/services/> .
+    @prefix aggr: <https://w3id.org/aggregator#> .
+    @prefix dcat: <http://www.w3.org/ns/dcat#> .
+    @prefix prov: <http://www.w3.org/ns/prov#> .
+
+    :service
+      a aggr:Service, dcat:DataService, prov:SoftwareAgent ;
+      aggr:performs "https://example.org/transformation" ;
+      dcat:servesDataset :dataset .
+
+    :dataset
+      a dcat:Dataset ;
+      aggr:forOutput :output ;
+      dcat:distribution :distribution .
+
+    :distribution
+      a dcat:Distribution ;
+      dcat:accessURL <https://example.org/output> ;
+      dcat:accessService :service .
+  `, {
+    contentType: "text/turtle",
+    baseUrl: "https://example.org/services/",
+  });
+
+  assert.equal((await validateGraph("service-description", valid)).conforms, true);
+
+  const invalidResult = await validateGraph("service-description", invalid);
+  assert.equal(invalidResult.conforms, false);
+  assert.equal(invalidResult.violationDetails.some((violation) => (
+    violation.path === AGGR.performs
+      && violation.sourceConstraintComponent?.endsWith("NodeKindConstraintComponent")
+  )), true);
+});
+
 test("validateFile validates JSON-LD transformation catalog fixture", async () => {
   const catalog = await validateFile({
     shape: "transformation-catalog",

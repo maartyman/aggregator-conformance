@@ -4,6 +4,10 @@ capabilities:
   core.discovery: true
   rdf.catalog: false
   management.endpoint: false
+  management.none: false
+  management.provision: false
+  management.authorization_code: false
+  management.device_code: false
   instance.description: false
   service.collection: false
   service.description: false
@@ -13,5 +17,6 @@ capabilities:
   service.put: false
   provenance.log: false
   security.uma: false
+  security.cors: false
 inputs:
   baseUrl: http://localhost:3000/

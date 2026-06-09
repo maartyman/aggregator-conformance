@@ -366,8 +366,8 @@
   examples: []
   text: "Composite service descriptions perform the configured composite transformation."
 - id: "AGGR-SVC-029"
-  title: "Service Collection references a newly created Service Description endpoint with aggr:hasService."
-  description: "Create a service, fetch the Service Collection, and verify that the collection references the new Service Description with aggr:hasService."
+  title: "Service Collection references a newly created Service Description endpoint with a conforming aggr:hasService relation."
+  description: "Create a service, fetch the Service Collection, verify that the collection references the new Service Description with aggr:hasService, and validate the post-create Service Collection against the service-collection SHACL shape."
   section: "service-discovery"
   requirement: "MUST"
   spec: "spec.bs#service-discovery"
@@ -376,8 +376,9 @@
   requiresCapabilities: ["service.collection"]
   requiresInputs: ["serviceCollectionUrl"]
   testKind: "behavioral"
+  shape: "service-collection"
   examples: []
-  text: "Service Collection references a newly created Service Description endpoint with aggr:hasService."
+  text: "Service Collection references a newly created Service Description endpoint with a conforming aggr:hasService relation."
 - id: "AGGR-SVC-030"
   title: "Service Collection stops referencing a deleted Service Description endpoint."
   description: "Delete a service, fetch the Service Collection, and verify that the deleted Service Description is no longer referenced with aggr:hasService."

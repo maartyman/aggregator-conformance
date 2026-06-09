@@ -28,6 +28,13 @@ implementation: my-aggregator
 version: 1.4.0
 capabilities:
   core.discovery: true
+  rdf.catalog: false
+  management.endpoint: false
+  management.none: false
+  management.provision: false
+  management.authorization_code: false
+  management.device_code: false
+  instance.description: false
   service.collection: true
   service.description: true
   service.create: true
@@ -36,12 +43,13 @@ capabilities:
   service.put: false
   provenance.log: true
   security.uma: false
+  security.cors: true
 inputs:
   baseUrl: http://localhost:3000/
   serviceCollectionUrl: http://localhost:3000/services
 ```
 
-The descriptor selects applicable assertions. It does not claim that tests passed.
+Every capability from `capabilities/manifest.yml` must be declared explicitly as `true` or `false`. The descriptor selects applicable assertions. It does not claim that tests passed.
 
 Preview the required assertions:
 

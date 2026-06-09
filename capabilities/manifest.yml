@@ -56,3 +56,6 @@ capabilities:
   security.uma:
     description: The implementation enforces UMA/OIDC protected-resource behavior.
     default: false
+  security.cors:
+    description: The implementation supports CORS for browser-based Aggregator clients.
+    default: false

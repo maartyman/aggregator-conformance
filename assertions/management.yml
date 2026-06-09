@@ -713,3 +713,133 @@
   testKind: "http-behavior"
   examples: []
   text: "authorization_code start rejects missing or non-dereferenceable application client identifiers with 400 Bad Request."
+- id: "AGGR-MGMT-055"
+  title: "provision-flow creation without an IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the provision management flow, submit a provision POST request without an Authorization header and verify that the management endpoint rejects the request with 401 Unauthorized without creating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.provision"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "provision-flow creation without an IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-056"
+  title: "provision-flow creation with an invalid IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the provision management flow, submit a provision POST request with an invalid bearer token and verify that the management endpoint rejects the request with 401 Unauthorized without creating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.provision"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "provision-flow creation with an invalid IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-057"
+  title: "authorization_code start without an IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the authorization_code management flow, submit an authorization_code start request without an Authorization header and verify that the management endpoint rejects the request with 401 Unauthorized without creating pending authorization state."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start without an IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-058"
+  title: "authorization_code start with an invalid IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the authorization_code management flow, submit an authorization_code start request with an invalid bearer token and verify that the management endpoint rejects the request with 401 Unauthorized without creating pending authorization state."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code start with an invalid IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-059"
+  title: "authorization_code finish without an IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the authorization_code management flow, create pending authorization_code state, then submit the finish request without an Authorization header and verify that the management endpoint rejects it with 401 Unauthorized without creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish without an IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-060"
+  title: "authorization_code finish with an invalid IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the authorization_code management flow, create pending authorization_code state, then submit the finish request with an invalid bearer token and verify that the management endpoint rejects it with 401 Unauthorized without creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.authorization_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "authorization_code finish with an invalid IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-061"
+  title: "device_code start without an IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the device_code management flow, submit a device_code start request without an Authorization header and verify that the management endpoint rejects the request with 401 Unauthorized without creating pending device authorization state."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.device_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code start without an IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-062"
+  title: "device_code start with an invalid IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the device_code management flow, submit a device_code start request with an invalid bearer token and verify that the management endpoint rejects the request with 401 Unauthorized without creating pending device authorization state."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.device_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code start with an invalid IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-063"
+  title: "device_code poll without an IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the device_code management flow, create pending device_code state, then submit the poll request without an Authorization header and verify that the management endpoint rejects it with 401 Unauthorized without creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.device_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code poll without an IDP_client_token is rejected with 401 Unauthorized."
+- id: "AGGR-MGMT-064"
+  title: "device_code poll with an invalid IDP_client_token is rejected with 401 Unauthorized."
+  description: "For implementations that support the device_code management flow, create pending device_code state, then submit the poll request with an invalid bearer token and verify that the management endpoint rejects it with 401 Unauthorized without creating or updating an Aggregator Instance."
+  section: "aggregator-management-endpoint-post"
+  requirement: "MUST"
+  spec: "spec.bs#aggregator-management-endpoint-post"
+  profile: "management"
+  level: "management"
+  requiresCapabilities: ["management.device_code"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "device_code poll with an invalid IDP_client_token is rejected with 401 Unauthorized."

@@ -10,7 +10,8 @@ aggr:ServiceShape
   sh:class prov:SoftwareAgent ;
   sh:property [
     sh:path aggr:performs ;
-    sh:minCount 1
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
   ] ;
   sh:property [
     sh:path dcat:servesDataset ;

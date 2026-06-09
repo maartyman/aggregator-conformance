@@ -3,4 +3,8 @@
 
 aggr:ServiceCollectionShape
   a sh:NodeShape ;
-  sh:targetClass aggr:ServiceCollection .
+  sh:targetClass aggr:ServiceCollection ;
+  sh:property [
+    sh:path aggr:hasService ;
+    sh:nodeKind sh:IRI
+  ] .

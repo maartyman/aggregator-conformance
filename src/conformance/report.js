@@ -121,7 +121,7 @@ function reportIssue(issue) {
   }
   return {
     type: issue.type,
-    id: issue.id,
+    id: issue.id ?? issue.capability,
     message: issue.message,
   };
 }

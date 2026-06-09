@@ -17,14 +17,47 @@ const CORE_SERVER_ASSERTIONS = [
   "AGGR-SERVER-008",
 ];
 
+const MANAGEMENT_AUTH_ASSERTIONS = [
+  "AGGR-MGMT-055",
+  "AGGR-MGMT-056",
+  "AGGR-MGMT-057",
+  "AGGR-MGMT-058",
+  "AGGR-MGMT-059",
+  "AGGR-MGMT-060",
+  "AGGR-MGMT-061",
+  "AGGR-MGMT-062",
+  "AGGR-MGMT-063",
+  "AGGR-MGMT-064",
+];
+
+const COMPLETE_CAPABILITIES = {
+  "core.discovery": false,
+  "rdf.catalog": false,
+  "management.endpoint": false,
+  "management.none": false,
+  "management.provision": false,
+  "management.authorization_code": false,
+  "management.device_code": false,
+  "instance.description": false,
+  "service.collection": false,
+  "service.description": false,
+  "service.create": false,
+  "service.delete": false,
+  "service.patch": false,
+  "service.put": false,
+  "provenance.log": false,
+  "security.uma": false,
+  "security.cors": false,
+};
+
 test("buildConformancePlan selects assertions from deployment capabilities", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
   const deploymentPath = await writeJson(dir, "deployment.json", {
     implementation: "minimal-aggregator",
-    capabilities: {
+    capabilities: completeCapabilities({
       "core.discovery": true,
       "service.collection": false,
-    },
+    }),
   });
 
   const plan = await buildConformancePlan(deploymentPath);
@@ -33,11 +66,70 @@ test("buildConformancePlan selects assertions from deployment capabilities", asy
   assert.equal(plan.notApplicable.some((entry) => entry.assertion.id === "AGGR-SVC-001"), true);
 });
 
+test("verifyCoverage fails when a known capability is omitted from deployment", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
+  const capabilities = completeCapabilities({ "core.discovery": true });
+  delete capabilities["security.cors"];
+  const deploymentPath = await writeJson(dir, "deployment.json", {
+    implementation: "minimal-aggregator",
+    capabilities,
+  });
+  const coveragePath = await writeJson(dir, "coverage.json", {
+    implementation: "minimal-aggregator",
+    covers: Object.fromEntries(CORE_SERVER_ASSERTIONS.map((id) => [id, { tests: [`${id}-test`] }])),
+  });
+
+  const check = await verifyCoverage({ deploymentPath, coveragePath });
+  const issue = check.issues.find((entry) => entry.type === "missing-capability-declaration");
+
+  assert.equal(issue.capability, "security.cors");
+  assert.match(issue.message, /capabilities\.security\.cors as true or false/);
+  assert.equal(check.warnings.includes("Missing capability declaration in deployment descriptor: security.cors"), true);
+});
+
+test("authenticated management-flow assertions are gated by non-none flow capabilities", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
+  const deploymentPath = await writeJson(dir, "deployment.json", {
+    implementation: "management-aggregator",
+    capabilities: completeCapabilities({
+      "management.endpoint": true,
+      "management.provision": true,
+      "management.authorization_code": true,
+      "management.device_code": true,
+    }),
+  });
+
+  const plan = await buildConformancePlan(deploymentPath);
+  const applicable = new Set(plan.applicable.map((assertion) => assertion.id));
+
+  for (const id of MANAGEMENT_AUTH_ASSERTIONS) {
+    assert.equal(applicable.has(id), true, `${id} should apply when authenticated management flows are enabled`);
+  }
+});
+
+test("authenticated management-flow assertions do not apply to none-only management", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
+  const deploymentPath = await writeJson(dir, "deployment.json", {
+    implementation: "none-management-aggregator",
+    capabilities: completeCapabilities({
+      "management.endpoint": true,
+      "management.none": true,
+    }),
+  });
+
+  const plan = await buildConformancePlan(deploymentPath);
+  const applicable = new Set(plan.applicable.map((assertion) => assertion.id));
+
+  for (const id of MANAGEMENT_AUTH_ASSERTIONS) {
+    assert.equal(applicable.has(id), false, `${id} should not apply to none-only management`);
+  }
+});
+
 test("verifyCoverage reports missing applicable assertion coverage", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
   const deploymentPath = await writeJson(dir, "deployment.json", {
     implementation: "minimal-aggregator",
-    capabilities: { "core.discovery": true },
+    capabilities: completeCapabilities({ "core.discovery": true }),
   });
   const coveragePath = await writeJson(dir, "coverage.json", {
     implementation: "minimal-aggregator",
@@ -55,7 +147,7 @@ test("verifyConformance passes complete coverage and passing results", async () 
   const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
   const deploymentPath = await writeJson(dir, "deployment.json", {
     implementation: "minimal-aggregator",
-    capabilities: { "core.discovery": true },
+    capabilities: completeCapabilities({ "core.discovery": true }),
   });
   const coveragePath = await writeJson(dir, "coverage.json", {
     implementation: "minimal-aggregator",
@@ -79,7 +171,7 @@ test("verifyConformance accepts multiple single-result evidence files", async ()
   const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
   const deploymentPath = await writeJson(dir, "deployment.json", {
     implementation: "minimal-aggregator",
-    capabilities: { "core.discovery": true },
+    capabilities: completeCapabilities({ "core.discovery": true }),
   });
   const coveragePath = await writeJson(dir, "coverage.json", {
     implementation: "minimal-aggregator",
@@ -104,7 +196,7 @@ test("verifyConformance reports failed assertion with catalog metadata", async (
   const dir = await mkdtemp(path.join(os.tmpdir(), "aggr-conformance-"));
   const deploymentPath = await writeJson(dir, "deployment.json", {
     implementation: "minimal-aggregator",
-    capabilities: { "core.discovery": true },
+    capabilities: completeCapabilities({ "core.discovery": true }),
   });
   const coveragePath = await writeJson(dir, "coverage.json", {
     implementation: "minimal-aggregator",
@@ -176,4 +268,8 @@ async function writeJson(dir, fileName, value) {
   const filePath = path.join(dir, fileName);
   await writeFile(filePath, `${JSON.stringify(value, null, 2)}\n`);
   return filePath;
+}
+
+function completeCapabilities(overrides = {}) {
+  return { ...COMPLETE_CAPABILITIES, ...overrides };
 }

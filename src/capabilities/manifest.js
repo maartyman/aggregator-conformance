@@ -35,8 +35,13 @@ export function resolveCapabilities(deployment, manifest) {
   const claimed = deployment.capabilities ?? {};
   const resolved = {};
   const warnings = [];
+  const missing = [];
 
   for (const [name, capability] of Object.entries(manifest.capabilities)) {
+    if (!Object.hasOwn(claimed, name)) {
+      missing.push(name);
+      warnings.push(`Missing capability declaration in deployment descriptor: ${name}`);
+    }
     resolved[name] = claimed[name] ?? capability.default;
   }
 
@@ -59,7 +64,7 @@ export function resolveCapabilities(deployment, manifest) {
     }
   }
 
-  return { capabilities: resolved, warnings };
+  return { capabilities: resolved, warnings, missing };
 }
 
 function isObject(value) {

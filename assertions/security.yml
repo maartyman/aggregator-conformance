@@ -349,3 +349,94 @@
   testKind: "security-flow"
   examples: []
   text: "Created service output endpoints are registered as UMA resources with read scope."
+- id: "AGGR-SEC-028"
+  title: "Server discovery resources support CORS for browser-based clients."
+  description: "Send a browser-style CORS preflight and a cross-origin GET to the Aggregator Server Description and Client ID Document resources from an allowed client origin. Verify that OPTIONS succeeds and that the preflight and actual responses include Access-Control-Allow-* headers that permit the methods and request headers used by discovery clients."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "core.discovery"]
+  requiresInputs: ["baseUrl"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Server discovery resources support CORS for browser-based clients."
+- id: "AGGR-SEC-029"
+  title: "Transformation Catalog resources support CORS for browser-based clients."
+  description: "Send a browser-style CORS preflight and a cross-origin GET to each advertised Transformation Catalog resource from an allowed client origin. Verify that OPTIONS succeeds and that the preflight and actual responses include Access-Control-Allow-* headers that permit catalog retrieval using the request headers used by this specification."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "rdf.catalog"]
+  requiresInputs: ["transformationCatalogRdf"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Transformation Catalog resources support CORS for browser-based clients."
+- id: "AGGR-SEC-030"
+  title: "The management endpoint supports CORS preflight for management methods."
+  description: "Send browser-style CORS preflights to the Aggregator Management endpoint from an allowed client origin for the management methods supported by the deployment, including GET, POST, and DELETE where applicable. Verify that OPTIONS succeeds and that Access-Control-Allow-Methods and Access-Control-Allow-Headers permit the management methods and headers used by this specification, including Content-Type and authorization-related headers when required."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "management.endpoint"]
+  requiresInputs: ["managementEndpoint"]
+  testKind: "http-behavior"
+  examples: []
+  text: "The management endpoint supports CORS preflight for management methods."
+- id: "AGGR-SEC-031"
+  title: "Aggregator Description resources support CORS for browser-based clients."
+  description: "Send a browser-style CORS preflight and a cross-origin GET to an Aggregator Description resource from an allowed client origin. Verify that OPTIONS succeeds and that the preflight and actual responses include Access-Control-Allow-* headers that permit description retrieval using the request headers used by this specification."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "instance.description"]
+  requiresInputs: ["aggregatorDescription"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Aggregator Description resources support CORS for browser-based clients."
+- id: "AGGR-SEC-032"
+  title: "Service Collection resources support CORS for browser-based clients."
+  description: "Send browser-style CORS preflights and cross-origin requests to the Service Collection from an allowed client origin for the collection methods supported by the deployment, including HEAD, GET, and POST where applicable. Verify that OPTIONS succeeds and that Access-Control-Allow-* headers permit the collection methods and request headers used by this specification, including Content-Type and authorization-related headers when required."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "service.collection"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Service Collection resources support CORS for browser-based clients."
+- id: "AGGR-SEC-033"
+  title: "Service Description and output resources support CORS for browser-based clients."
+  description: "Create or identify a service, then send browser-style CORS preflights and cross-origin requests to its Service Description endpoint and advertised output endpoints from an allowed client origin. Verify that OPTIONS succeeds and that Access-Control-Allow-* headers permit the service methods supported by the deployment, including GET, HEAD, PATCH, PUT, and DELETE where applicable, and the request headers used by this specification."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "service.description"]
+  requiresInputs: ["serviceCollectionUrl"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Service Description and output resources support CORS for browser-based clients."
+- id: "AGGR-SEC-034"
+  title: "Provenance Log resources support CORS for browser-based clients."
+  description: "Send a browser-style CORS preflight and a cross-origin GET to each Provenance Log resource exposed for the service under test from an allowed client origin. Verify that OPTIONS succeeds and that the preflight and actual responses include Access-Control-Allow-* headers that permit provenance retrieval using the request headers used by this specification."
+  section: "security-boundaries"
+  requirement: "MUST"
+  spec: "spec.bs#security-boundaries"
+  profile: "security"
+  level: "security"
+  requiresCapabilities: ["security.cors", "provenance.log"]
+  requiresInputs: ["provenanceLogRdf"]
+  testKind: "http-behavior"
+  examples: []
+  text: "Provenance Log resources support CORS for browser-based clients."

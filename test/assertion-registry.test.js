@@ -24,6 +24,15 @@ test("loadAssertionRegistry loads assertion metadata by ID", async () => {
   assert.equal(assertion.shape, "aggregator-server-description");
 });
 
+test("created service collection assertion is linked to the service collection shape", async () => {
+  const registry = await loadAssertionRegistry();
+  const assertion = registry.byId.get("AGGR-SVC-029");
+
+  assert.equal(assertion.testKind, "behavioral");
+  assert.equal(assertion.shape, "service-collection");
+  assert.match(assertion.description, /validate the post-create Service Collection/);
+});
+
 test("parseAssertionYaml rejects unsupported lines", () => {
   assert.throws(
     () => parseAssertionYaml("id: AGGR-BAD-001\n", "bad.yml"),
